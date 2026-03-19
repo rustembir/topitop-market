@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>API Test</title></head>
+<body>
+<h2>TOPITOP API Test</h2>
+<div id="result">Testing...</div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyRB5a3uGqBtfnZEsILuburRpwc8eqmaK9zUb-k90uTT7-6J6_fkGlrmpGWSX0F52iWQA/exec';
+var el = document.getElementById('result');
+
+fetch(API + '?action=getCycleInfo')
+  .then(function(r) {
+    el.innerHTML = 'Status: ' + r.status + ' Type: ' + r.type + '<br>';
+    return r.text();
+  })
+  .then(function(text) {
+    el.innerHTML += 'Response: ' + text;
+  })
+  .catch(function(e) {
+    el.innerHTML = 'ERROR: ' + e.message + '<br>Name: ' + e.name;
+  });
+</script>
+</body>
+</html>

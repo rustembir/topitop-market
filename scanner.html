@@ -362,17 +362,9 @@
       showStatus('Записываю...', 'loading');
       document.getElementById('confirmCard').classList.remove('show');
 
-      fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        body: JSON.stringify({
-          action: 'registerSale',
-          barcode: currentBarcode,
-          price: price,
-          clientType: currentType,
-          clientName: '',
-          status: status
-        })
+      fetch(API_URL + '?action=registerSale&barcode=' + encodeURIComponent(currentBarcode) + '&price=' + encodeURIComponent(price) + '&clientType=' + encodeURIComponent(currentType) + '&clientName=' + encodeURIComponent('') + '&status=' + encodeURIComponent(status), {
+        method: 'GET',
+        redirect: 'follow'
       })
       .then(function(response) {
         return response.json();

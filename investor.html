@@ -295,14 +295,9 @@
 
       var fn = action === 'withdrawal' ? 'investorChooseWithdrawal' : 'investorChooseReinvest';
 
-      fetch(API_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        body: JSON.stringify({
-          action: fn,
-          password: currentPassword,
-          row: row
-        })
+      fetch(API_URL + '?action=' + encodeURIComponent(fn) + '&password=' + encodeURIComponent(currentPassword) + '&row=' + encodeURIComponent(row), {
+        method: 'GET',
+        redirect: 'follow'
       })
       .then(function(response) {
         return response.json();

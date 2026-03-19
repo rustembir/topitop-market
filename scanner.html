@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TOPITOP">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="manifest" href="manifest.json">
+  <title>Сканер продаж — TOPITOP MARKET</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+    .header{width:100%;padding:14px;text-align:center;background:linear-gradient(135deg,#1e40af,#7c3aed)}
+    .header h1{font-size:18px;font-weight:600}
+    .header .sub{font-size:12px;opacity:.8;margin-top:2px}
+
+    /* Scanner mode tabs */
+    .mode-tabs{display:flex;gap:0;margin:12px 12px 0;max-width:500px;width:calc(100% - 24px);background:#1e293b;border-radius:10px;overflow:hidden}
+    .mode-tab{flex:1;padding:12px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;color:#64748b;transition:all .2s;border:none;background:none}
+    .mode-tab.active{background:#3b82f6;color:#fff;border-radius:10px}
+
+    /* Camera section */
+    .scan-section{width:100%;max-width:500px;padding:12px}
+    .scan-area{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;background:#1e293b;border-radius:12px;border:2px dashed #334155;text-align:center}
+    .scan-area .icon{font-size:48px;margin-bottom:12px}
+    .scan-area .text{font-size:14px;color:#94a3b8;margin-bottom:16px;line-height:1.5}
+    .scan-btn{padding:16px 28px;background:#3b82f6;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;max-width:300px}
+    .scan-btn:active{background:#2563eb;transform:scale(.97)}
+    .scan-status{font-size:12px;color:#64748b;margin-top:12px}
+    .scan-preview{width:100%;max-width:300px;margin-top:12px;border-radius:8px;display:none}
+    .scan-preview.show{display:block}
+    .scan-tips{font-size:11px;color:#475569;margin-top:14px;line-height:1.6;text-align:left;max-width:280px}
+
+    /* Hidden file input */
+    #photoInput{display:none}
+
+    /* Manual input */
+    .manual-section{width:100%;max-width:500px;padding:0 12px 12px}
+    .manual-row{display:flex;gap:8px;margin-top:8px}
+    .manual-row input{flex:1;padding:12px;border:2px solid #334155;border-radius:8px;background:#1e293b;color:#fff;font-size:18px;text-align:center}
+    .manual-row input:focus{border-color:#3b82f6;outline:none}
+    .manual-row button{padding:12px 20px;background:#3b82f6;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+
+    /* Confirmation card */
+    .card{display:none;background:#1e293b;border-radius:12px;padding:20px;margin:0 12px 12px;border:2px solid #3b82f6;max-width:500px;width:calc(100% - 24px)}
+    .card.show{display:block}
+    .card h3{font-size:15px;color:#93c5fd;margin-bottom:12px}
+    .card .pname{font-size:20px;font-weight:700;margin-bottom:4px}
+    .card .pmeta{font-size:13px;color:#94a3b8;margin-bottom:16px}
+    .field{margin-bottom:14px}
+    .field label{display:block;font-size:12px;color:#94a3b8;margin-bottom:4px}
+    .field input,.field select{width:100%;padding:12px;border:2px solid #334155;border-radius:8px;background:#0f172a;color:#f8fafc;font-size:16px}
+    .field input:focus,.field select:focus{border-color:#3b82f6;outline:none}
+    .price-input{font-size:22px!important;font-weight:700;text-align:center}
+    .type-btns{display:flex;gap:8px;margin-bottom:14px}
+    .type-btn{flex:1;padding:12px;border:2px solid #334155;border-radius:8px;background:#0f172a;color:#94a3b8;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s}
+    .type-btn.active{border-color:#3b82f6;color:#f8fafc;background:#1e3a5f}
+    .type-btn.mp.active{border-color:#f59e0b;color:#fbbf24;background:#451a03}
+    .type-btn.direct.active{border-color:#22c55e;color:#4ade80;background:#052e16}
+    .confirm-btn{width:100%;padding:16px;background:#22c55e;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer}
+    .confirm-btn:active{background:#16a34a}
+    .cancel-btn{width:100%;padding:10px;background:none;color:#94a3b8;border:1px solid #334155;border-radius:8px;font-size:14px;cursor:pointer;margin-top:8px}
+
+    .result{width:100%;max-width:500px;padding:0 12px 12px}
+    .result-card{display:none;background:#1e293b;border-radius:12px;padding:16px;border-left:4px solid #22c55e}
+    .result-card.show{display:block}
+    .result-card.error{border-left-color:#ef4444}
+    .r-product{font-size:16px;font-weight:700}
+    .r-details{font-size:13px;color:#94a3b8;margin-top:4px}
+    .r-profit{font-size:22px;font-weight:700;color:#22c55e;margin-top:6px}
+    .r-status{font-size:12px;color:#60a5fa;margin-top:2px}
+    .r-error{color:#f87171;font-size:15px}
+    .history{width:100%;max-width:500px;padding:0 12px 24px}
+    .history h3{font-size:13px;color:#475569;margin-bottom:6px}
+    .hi{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#1e293b;border-radius:6px;margin-bottom:4px;font-size:13px}
+    .hi .time{color:#64748b;font-size:11px}
+    .hi .hip{color:#22c55e;font-weight:600}
+    .status-bar{position:fixed;top:0;left:0;right:0;padding:8px;text-align:center;font-size:13px;font-weight:600;z-index:100;display:none}
+    .status-bar.loading{display:block;background:#f59e0b;color:#000}
+    .status-bar.success{display:block;background:#22c55e;color:#000}
+    .status-bar.error{display:block;background:#ef4444;color:#fff}
+  </style>
+</head>
+<body>
+  <div id="statusBar" class="status-bar"></div>
+  <div class="header"><h1>Сканер продаж</h1><div class="sub" id="cycleInfo">Загрузка...</div></div>
+
+  <!-- Mode tabs -->
+  <div class="mode-tabs">
+    <div class="mode-tab active" id="tabPhoto" onclick="switchMode('photo')">Сфотографировать</div>
+    <div class="mode-tab" id="tabManual" onclick="switchMode('manual')">Ввод вручную</div>
+  </div>
+
+  <!-- Photo scan section -->
+  <div id="photoSection">
+    <div class="scan-section">
+      <div class="scan-area">
+        <div class="icon">&#128247;</div>
+        <div class="text">Сфотографируйте штрихкод — система распознает код автоматически</div>
+        <button class="scan-btn" onclick="takePhoto()">Сфотографировать штрихкод</button>
+        <img id="scanPreview" class="scan-preview">
+        <div class="scan-status" id="scanStatus"></div>
+        <div class="scan-tips">
+          Советы для точного распознавания:<br>
+          &#8226; Держите телефон ровно, параллельно штрихкоду<br>
+          &#8226; Штрихкод должен занимать большую часть кадра<br>
+          &#8226; Хорошее освещение, без бликов и теней
+        </div>
+      </div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" capture="environment">
+  </div>
+
+  <!-- Manual input -->
+  <div id="manualSection" style="display:none">
+    <div class="manual-section">
+      <div class="manual-row">
+        <input type="text" id="manualCode" placeholder="Напр: 0001 или 1" autocomplete="off" inputmode="text">
+        <button onclick="submitManual()">Найти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation card -->
+  <div class="card" id="confirmCard">
+    <h3>Новая продажа</h3>
+    <div class="pname" id="cfProduct"></div>
+    <div class="pmeta" id="cfMeta"></div>
+
+    <div class="field"><label>Тип продажи</label></div>
+    <div class="type-btns">
+      <div class="type-btn mp active" id="btnMp" onclick="setType('mp')">Маркетплейс<br><small>(-29% МП -10% склад)</small></div>
+      <div class="type-btn direct" id="btnDirect" onclick="setType('direct')">Партнёр<br><small>(-10% склад)</small></div>
+    </div>
+
+    <div class="field">
+      <label>Цена продажи</label>
+      <input type="number" id="cfPrice" class="price-input" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label>Статус</label>
+      <select id="cfStatus">
+        <option value="на доставке">На доставке</option>
+        <option value="выдан">Выдан</option>
+        <option value="завершён">Завершён</option>
+        <option value="возврат">Возврат</option>
+      </select>
+    </div>
+
+    <button class="confirm-btn" onclick="confirmSale()">Подтвердить продажу</button>
+    <button class="cancel-btn" onclick="cancelConfirm()">Отмена</button>
+  </div>
+
+  <div class="result">
+    <div class="result-card" id="resultCard">
+      <div class="r-product" id="resProduct"></div>
+      <div class="r-details" id="resDetails"></div>
+      <div class="r-profit" id="resProfit"></div>
+      <div class="r-status" id="resStatus"></div>
+      <div class="r-error" id="resError"></div>
+    </div>
+  </div>
+
+  <div class="history"><h3>Последние продажи</h3><div id="historyList"><div style="color:#475569;font-size:12px">Нет продаж</div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js"></script>
+  <script>
+    // API Configuration
+    var API_URL = 'https://script.google.com/macros/s/AKfycbyRB5a3uGqBtfnZEslLuburRpwc8eqmaK9zUb-k90uTT7-6J6_fkGlrmpGWSX0F52iWQA/exec';
+
+    var isProcessing = false, currentBarcode = '', currentType = 'mp', scanHistory = [];
+
+    // --- Mode switching ---
+    function switchMode(mode) {
+      document.getElementById('tabPhoto').classList.toggle('active', mode === 'photo');
+      document.getElementById('tabManual').classList.toggle('active', mode === 'manual');
+      document.getElementById('photoSection').style.display = mode === 'photo' ? '' : 'none';
+      document.getElementById('manualSection').style.display = mode === 'manual' ? '' : 'none';
+      if (mode === 'manual') {
+        setTimeout(function() { document.getElementById('manualCode').focus(); }, 100);
+      }
+    }
+
+    // --- Photo scanning with QuaggaJS ---
+    function takePhoto() {
+      document.getElementById('photoInput').click();
+    }
+
+    document.getElementById('photoInput').addEventListener('change', function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+
+      var status = document.getElementById('scanStatus');
+      var preview = document.getElementById('scanPreview');
+      status.textContent = 'Распознаю штрихкод...';
+      showStatus('Распознаю штрихкод...', 'loading');
+
+      // Show preview
+      var fileReader = new FileReader();
+      fileReader.onload = function(ev) {
+        preview.src = ev.target.result;
+        preview.classList.add('show');
+        // Scan after image is loaded
+        scanImageWithQuagga(ev.target.result);
+      };
+      fileReader.readAsDataURL(file);
+    });
+
+    function scanImageWithQuagga(imageSrc) {
+      var status = document.getElementById('scanStatus');
+
+      Quagga.decodeSingle({
+        src: imageSrc,
+        numOfWorkers: 0,
+        locate: true,
+        inputStream: {
+          size: 1920
+        },
+        decoder: {
+          readers: [
+            'code_128_reader',
+            'ean_reader',
+            'ean_8_reader',
+            'code_39_reader',
+            'upc_reader',
+            'upc_e_reader',
+            'i2of5_reader',
+            'codabar_reader'
+          ],
+          multiple: false
+        },
+        locator: {
+          patchSize: 'medium',
+          halfSample: true
+        }
+      }, function(result) {
+        document.getElementById('photoInput').value = '';
+
+        if (result && result.codeResult && result.codeResult.code) {
+          var code = result.codeResult.code;
+          status.textContent = 'Найден код: ' + code;
+          hideStatus();
+          if (navigator.vibrate) navigator.vibrate(100);
+          lookup(code.trim());
+        } else {
+          // Try again with different settings
+          retryWithLargerSize(document.getElementById('scanPreview').src);
+        }
+      });
+    }
+
+    function retryWithLargerSize(imageSrc) {
+      var status = document.getElementById('scanStatus');
+
+      Quagga.decodeSingle({
+        src: imageSrc,
+        numOfWorkers: 0,
+        locate: true,
+        inputStream: {
+          size: 800
+        },
+        decoder: {
+          readers: ['code_128_reader', 'ean_reader', 'code_39_reader'],
+          multiple: false
+        },
+        locator: {
+          patchSize: 'large',
+          halfSample: false
+        }
+      }, function(result) {
+        if (result && result.codeResult && result.codeResult.code) {
+          var code = result.codeResult.code;
+          status.textContent = 'Найден код: ' + code;
+          hideStatus();
+          if (navigator.vibrate) navigator.vibrate(100);
+          lookup(code.trim());
+        } else {
+          status.textContent = 'Штрихкод не распознан. Попробуйте сфотографировать ближе и ровнее.';
+          showStatus('Не распознан — попробуйте ещё', 'error');
+        }
+      });
+    }
+
+    // --- Manual input ---
+    function submitManual() {
+      var input = document.getElementById('manualCode');
+      var code = input.value.trim();
+      if (!code) return;
+      input.value = '';
+      lookup(code);
+    }
+    document.getElementById('manualCode').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') submitManual();
+    });
+
+    // --- Product lookup ---
+    function lookup(bc) {
+      if (isProcessing) return;
+      isProcessing = true;
+      showStatus('Поиск: ' + bc, 'loading');
+
+      fetch(API_URL + '?action=lookupProduct&barcode=' + encodeURIComponent(bc), {
+        method: 'GET',
+        redirect: 'follow'
+      })
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(p) {
+        isProcessing = false;
+        hideStatus();
+        if (p.found) {
+          showConfirm(p);
+        } else {
+          showError(p.error);
+          showStatus(p.error, 'error');
+        }
+      })
+      .catch(function(e) {
+        isProcessing = false;
+        showError(e.message);
+        showStatus('Ошибка!', 'error');
+      });
+    }
+
+    // --- Confirmation ---
+    function showConfirm(p) {
+      currentBarcode = p.barcode;
+      document.getElementById('cfProduct').textContent = p.name || p.barcode;
+      document.getElementById('cfMeta').textContent = 'Код: ' + p.barcode + ' | Себестоимость: ' + fmt(p.cost);
+      document.getElementById('cfPrice').value = p.defaultPrice;
+      setType('mp');
+      document.getElementById('confirmCard').classList.add('show');
+      document.getElementById('resultCard').className = 'result-card';
+      setTimeout(function() { document.getElementById('cfPrice').select(); }, 100);
+      if (navigator.vibrate) navigator.vibrate(100);
+    }
+
+    function setType(t) {
+      currentType = t;
+      document.getElementById('btnMp').classList.toggle('active', t === 'mp');
+      document.getElementById('btnDirect').classList.toggle('active', t === 'direct');
+      document.getElementById('cfStatus').value = (t === 'mp') ? 'на доставке' : 'завершён';
+    }
+
+    function cancelConfirm() {
+      document.getElementById('confirmCard').classList.remove('show');
+      currentBarcode = '';
+    }
+
+    function confirmSale() {
+      var price = Number(document.getElementById('cfPrice').value);
+      if (!price || price <= 0) { showStatus('Введите цену!', 'error'); return; }
+      if (!currentBarcode) return;
+      var status = document.getElementById('cfStatus').value;
+      isProcessing = true;
+      showStatus('Записываю...', 'loading');
+      document.getElementById('confirmCard').classList.remove('show');
+
+      fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        body: JSON.stringify({
+          action: 'registerSale',
+          barcode: currentBarcode,
+          price: price,
+          clientType: currentType,
+          clientName: '',
+          status: status
+        })
+      })
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(r) {
+        isProcessing = false;
+        if (r.success) {
+          showResult(r);
+          addHistory(r);
+          showStatus('Продажа записана!', 'success');
+          if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        } else {
+          showError(r.error);
+          showStatus(r.error, 'error');
+        }
+        currentBarcode = '';
+      })
+      .catch(function(e) {
+        isProcessing = false;
+        showError(e.message);
+        showStatus('Ошибка!', 'error');
+        currentBarcode = '';
+      });
+    }
+
+    document.getElementById('cfPrice').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') confirmSale();
+    });
+
+    // --- Results ---
+    function showResult(r) {
+      var c = document.getElementById('resultCard');
+      c.className = 'result-card show';
+      document.getElementById('resProduct').textContent = r.product;
+      document.getElementById('resDetails').textContent = 'Продажа: ' + fmt(r.price) + ' | МП: ' + fmt(r.mpCommission) + ' | Склад: ' + fmt(r.warehouse) + ' | Себест: ' + fmt(r.cost);
+      document.getElementById('resProfit').textContent = '+' + fmt(r.profit) + ' чистая прибыль';
+      document.getElementById('resStatus').textContent = 'Касса: ' + fmt(r.kassa) + ' | Статус: ' + r.status;
+      document.getElementById('resError').textContent = '';
+    }
+
+    function showError(m) {
+      var c = document.getElementById('resultCard');
+      c.className = 'result-card show error';
+      document.getElementById('resProduct').textContent = '';
+      document.getElementById('resDetails').textContent = '';
+      document.getElementById('resProfit').textContent = '';
+      document.getElementById('resStatus').textContent = '';
+      document.getElementById('resError').textContent = m;
+    }
+
+    // --- History ---
+    function addHistory(r) {
+      var n = new Date();
+      scanHistory.unshift({ time: pad(n.getHours()) + ':' + pad(n.getMinutes()), product: r.product, profit: r.profit, price: r.price, status: r.status });
+      if (scanHistory.length > 15) scanHistory.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      var c = document.getElementById('historyList');
+      c.innerHTML = '';
+      for (var i = 0; i < scanHistory.length; i++) {
+        var it = scanHistory[i];
+        var d = document.createElement('div');
+        d.className = 'hi';
+        d.innerHTML = '<div><span class="time">' + it.time + '</span> ' + it.product + ' — ' + fmt(it.price) + ' <span style="color:#64748b;font-size:11px">[' + it.status + ']</span></div><div class="hip">+' + fmt(it.profit) + '</div>';
+        c.appendChild(d);
+      }
+    }
+
+    // --- Utilities ---
+    function showStatus(t, tp) {
+      var b = document.getElementById('statusBar');
+      b.textContent = t;
+      b.className = 'status-bar ' + tp;
+      if (tp !== 'loading') setTimeout(function() { b.className = 'status-bar'; }, 2500);
+    }
+    function hideStatus() { document.getElementById('statusBar').className = 'status-bar'; }
+    function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    // Load cycle info
+    fetch(API_URL + '?action=getCycleInfo', {
+      method: 'GET',
+      redirect: 'follow'
+    })
+    .then(function(response) {
+      return response.json();
+    })
+    .then(function(info) {
+      document.getElementById('cycleInfo').textContent = 'Неделя ' + info.currentCycle + ' | Готов к сканированию';
+    })
+    .catch(function() {
+      document.getElementById('cycleInfo').textContent = 'Ошибка подключения';
+    });
+  </script>
+</body>
+</html>

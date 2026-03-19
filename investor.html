@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TOPITOP">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="manifest" href="manifest.json">
+  <title>Кабинет инвестора — TOPITOP MARKET</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;color:#333;padding:0;max-width:600px;margin:0 auto}
+
+    /* Header */
+    .header{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:24px;text-align:center}
+    .header h1{font-size:20px;margin-bottom:4px}
+    .header p{opacity:.9;font-size:13px}
+
+    /* Login */
+    .login-box{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin:16px}
+    .login-box input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;font-size:18px;text-align:center;letter-spacing:4px;margin-bottom:12px}
+    .login-box input::placeholder{letter-spacing:0;font-size:14px}
+    .login-box button{width:100%;padding:12px;background:#667eea;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+    #error{color:#c62828;text-align:center;padding:8px;font-size:14px}
+
+    /* Main content */
+    .welcome{text-align:center;padding:12px 0 4px;font-size:18px;font-weight:600;color:#333;margin:0 16px}
+    .cycle-info{text-align:center;padding:6px;background:#e8eaf6;border-radius:8px;margin:0 16px 12px;font-size:14px;color:#3949ab}
+
+    /* Tabs */
+    .tab-bar{display:flex;margin:0 16px 12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:600;cursor:pointer;color:#888;transition:all .2s}
+    .tab.active{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+
+    /* Stats */
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px 12px}
+    .stat-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .stat-card .label{font-size:11px;color:#888;margin-bottom:3px;text-transform:uppercase}
+    .stat-card .value{font-size:20px;font-weight:700}
+    .green .value{color:#2e7d32}
+    .blue .value{color:#1565c0}
+    .orange .value{color:#e65100}
+    .purple .value{color:#6a1b9a}
+
+    /* Portfolio list */
+    .pf-section{margin:0 16px 12px}
+    .pf-section h3{font-size:15px;margin-bottom:10px;color:#555}
+
+    /* Portfolio card */
+    .pf-card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:10px;border-left:4px solid #667eea}
+    .pf-card.status-closed{border-left-color:#f59e0b;background:#fffbeb}
+    .pf-card.status-withdrawal{border-left-color:#e65100;opacity:.85}
+    .pf-card.status-paid{border-left-color:#9e9e9e;opacity:.6}
+    .pf-card.status-reinvest{border-left-color:#1565c0;opacity:.85}
+    .pf-card.status-reinvested{border-left-color:#9e9e9e;opacity:.6}
+    .pf-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .pf-amount{font-size:20px;font-weight:700}
+    .pf-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600}
+    .badge-active{background:#e8f5e9;color:#2e7d32}
+    .badge-x2{background:#fff3cd;color:#856404;animation:pulse 2s infinite}
+    .badge-withdrawal{background:#fff3e0;color:#e65100}
+    .badge-paid{background:#f5f5f5;color:#757575}
+    .badge-reinvest{background:#e3f2fd;color:#1565c0}
+    .badge-reinvested{background:#f5f5f5;color:#757575}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+    .pf-details{font-size:13px;color:#888;line-height:1.7}
+    .pf-details span{color:#333;font-weight:500}
+    .progress-bar{height:6px;background:#e0e0e0;border-radius:3px;margin-top:8px;overflow:hidden}
+    .progress-bar .fill{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);border-radius:3px;transition:width .5s}
+    .progress-label{font-size:11px;color:#888;margin-top:4px;text-align:right}
+
+    /* Action buttons for closed portfolios */
+    .action-section{margin-top:12px;padding-top:12px;border-top:1px dashed #e0e0e0}
+    .action-title{font-size:13px;font-weight:600;color:#856404;margin-bottom:8px}
+    .action-btns{display:flex;gap:8px}
+    .action-btn{flex:1;padding:10px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+    .action-btn.withdrawal{background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
+    .action-btn.withdrawal:active{background:#ffe0b2}
+    .action-btn.reinvest{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9}
+    .action-btn.reinvest:active{background:#bbdefb}
+
+    /* Status messages */
+    .status-msg{margin-top:10px;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:500;text-align:center}
+    .withdrawal-msg{background:#fff3e0;color:#e65100}
+    .reinvest-msg{background:#e3f2fd;color:#1565c0}
+    .paid-msg{background:#f5f5f5;color:#757575}
+    .reinvested-msg{background:#f5f5f5;color:#757575}
+
+    /* General portfolio tab */
+    .general-fund{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin:0 16px 12px;text-align:center}
+    .general-fund .label{font-size:12px;color:#888;text-transform:uppercase;margin-bottom:4px}
+    .general-fund .value{font-size:28px;font-weight:700;color:#667eea}
+
+    .investor-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:10px}
+    .inv-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .inv-name{font-size:16px;font-weight:700}
+    .inv-share{font-size:18px;font-weight:700;color:#667eea}
+    .inv-meta{font-size:13px;color:#888;margin-bottom:8px}
+    .inv-portfolios{border-top:1px solid #f0f0f0;padding-top:8px}
+    .inv-pf-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:12px;color:#666}
+    .inv-pf-row .inv-pf-amount{font-weight:600;color:#333}
+    .inv-pf-row .inv-pf-share{color:#667eea;font-weight:600}
+    .inv-pf-row .inv-pf-status{font-size:11px;padding:1px 6px;border-radius:8px;background:#e8f5e9;color:#2e7d32}
+    .inv-pf-row .inv-pf-status.inactive{background:#f5f5f5;color:#999}
+
+    .hidden{display:none}
+    .logout-btn{width:calc(100% - 32px);margin:0 16px 24px;padding:10px;background:#eee;border:1px solid #ddd;border-radius:8px;cursor:pointer;font-size:14px}
+    .loading-spinner{text-align:center;padding:20px;color:#888;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="header"><h1>Кабинет инвестора</h1><p>Портфели и инвестиции</p></div>
+
+  <!-- Login -->
+  <div id="loginSection" class="login-box">
+    <input type="text" id="passwordInput" placeholder="Введите код" inputmode="numeric" autocomplete="off">
+    <button onclick="login()">Войти</button>
+    <div id="error"></div>
+  </div>
+
+  <!-- Data -->
+  <div id="dataSection" class="hidden">
+    <div class="welcome" id="welcomeName"></div>
+    <div id="cycleInfo" class="cycle-info"></div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <div class="tab active" id="tabMy" onclick="switchTab('my')">Мои портфели</div>
+      <div class="tab" id="tabGeneral" onclick="switchTab('general')">Общий портфель</div>
+    </div>
+
+    <!-- My Portfolios -->
+    <div id="myTab">
+      <div class="stats-grid">
+        <div class="stat-card blue"><div class="label">Вложено</div><div class="value" id="totalInvested">0</div></div>
+        <div class="stat-card purple"><div class="label">Текущая сумма</div><div class="value" id="totalCurrent">0</div></div>
+        <div class="stat-card green"><div class="label">Заработано</div><div class="value" id="totalEarned">0</div></div>
+        <div class="stat-card orange"><div class="label">Портфелей</div><div class="value" id="totalPf">0</div></div>
+      </div>
+      <div class="pf-section"><h3>Мои портфели</h3><div id="pfList"></div></div>
+    </div>
+
+    <!-- General Portfolio -->
+    <div id="generalTab" class="hidden">
+      <div class="general-fund">
+        <div class="label">Общий фонд</div>
+        <div class="value" id="generalFund">0</div>
+      </div>
+      <div class="pf-section"><h3>Все инвесторы</h3><div id="generalList"><div class="loading-spinner">Загрузка...</div></div></div>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Выйти</button>
+  </div>
+
+  <script>
+    // API Configuration
+    var API_URL = 'https://script.google.com/macros/s/AKfycbyRB5a3uGqBtfnZEslLuburRpwc8eqmaK9zUb-k90uTT7-6J6_fkGlrmpGWSX0F52iWQA/exec';
+
+    var currentPassword = '';
+    var currentData = null;
+
+    document.getElementById('passwordInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') login();
+    });
+
+    function login() {
+      var pwd = document.getElementById('passwordInput').value.trim();
+      if (!pwd) { document.getElementById('error').textContent = 'Введите код!'; return; }
+      currentPassword = pwd;
+      document.getElementById('error').textContent = '';
+
+      fetch(API_URL + '?action=loginInvestor&password=' + encodeURIComponent(pwd), {
+        method: 'GET',
+        redirect: 'follow'
+      })
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(d) {
+        showData(d);
+      })
+      .catch(function(e) {
+        document.getElementById('error').textContent = 'Ошибка: ' + e.message;
+      });
+    }
+
+    function showData(d) {
+      if (!d.success) { document.getElementById('error').textContent = d.error; return; }
+      currentData = d;
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('dataSection').classList.remove('hidden');
+      document.getElementById('welcomeName').textContent = d.name;
+      if (d.currentWeek) document.getElementById('cycleInfo').textContent = 'Текущая неделя: ' + d.currentWeek;
+
+      document.getElementById('totalInvested').textContent = fmt(d.totalInvested);
+      document.getElementById('totalCurrent').textContent = fmt(d.totalCurrent);
+      document.getElementById('totalEarned').textContent = (d.earned >= 0 ? '+' : '') + fmt(d.earned);
+      document.getElementById('totalPf').textContent = d.portfolios.length;
+
+      renderMyPortfolios(d.portfolios);
+      loadGeneralPortfolio();
+    }
+
+    function renderMyPortfolios(portfolios) {
+      var list = document.getElementById('pfList');
+      list.innerHTML = '';
+
+      for (var i = 0; i < portfolios.length; i++) {
+        var p = portfolios[i];
+        var progress = p.goal > 0 ? Math.min((p.current / p.goal) * 100, 100) : 0;
+        var badge = getStatusBadge(p.status);
+
+        var card = document.createElement('div');
+        card.className = 'pf-card ' + getCardClass(p.status);
+
+        var html =
+          '<div class="pf-top">' +
+            '<div class="pf-amount">' + fmt(p.current) + ' тг</div>' +
+            '<span class="pf-badge ' + badge.cls + '">' + badge.text + '</span>' +
+          '</div>' +
+          '<div class="pf-details">' +
+            'Первоначальный вклад: <span>' + fmt(p.initialInvestment) + ' тг</span><br>' +
+            'Рабочий капитал: <span>' + fmt(p.opened) + ' тг</span><br>' +
+            'Доля: <span>' + (p.share ? (p.share * 100).toFixed(2) + '%' : '—') + '</span><br>' +
+            'Цель x2: <span>' + fmt(p.goal) + ' тг</span><br>' +
+            'Дата: <span>' + (p.date || '—') + '</span>' +
+          '</div>' +
+          '<div class="progress-bar"><div class="fill" style="width:' + progress + '%"></div></div>' +
+          '<div class="progress-label">' + Math.round(progress) + '% к цели x2</div>';
+
+        // Action buttons for closed portfolios
+        if (p.status === 'закрыт') {
+          html += '<div class="action-section">' +
+            '<div class="action-title">Цель x2 достигнута! Выберите:</div>' +
+            '<div class="action-btns">' +
+              '<button class="action-btn withdrawal" onclick="chooseAction(\'withdrawal\',' + p.row + ')">Выдача денег</button>' +
+              '<button class="action-btn reinvest" onclick="chooseAction(\'reinvest\',' + p.row + ')">Реинвест</button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        // Status messages
+        if (p.status === 'выдача') {
+          html += '<div class="status-msg withdrawal-msg">Ожидание выдачи денег</div>';
+        } else if (p.status === 'реинвест') {
+          html += '<div class="status-msg reinvest-msg">Реинвест в очереди на новый цикл</div>';
+        } else if (p.status === 'выдано') {
+          html += '<div class="status-msg paid-msg">Деньги выданы</div>';
+        } else if (p.status === 'реинвестировано') {
+          html += '<div class="status-msg reinvested-msg">Реинвестировано в новый портфель</div>';
+        }
+
+        card.innerHTML = html;
+        list.appendChild(card);
+      }
+
+      if (portfolios.length === 0) {
+        list.innerHTML = '<div style="text-align:center;color:#888;padding:20px">Нет портфелей</div>';
+      }
+    }
+
+    function getStatusBadge(status) {
+      var badges = {
+        'активный': { text: 'Активный', cls: 'badge-active' },
+        'закрыт': { text: 'Цель x2!', cls: 'badge-x2' },
+        'выдача': { text: 'Выдача', cls: 'badge-withdrawal' },
+        'выдано': { text: 'Выдано', cls: 'badge-paid' },
+        'реинвест': { text: 'Реинвест', cls: 'badge-reinvest' },
+        'реинвестировано': { text: 'Реинвестировано', cls: 'badge-reinvested' }
+      };
+      return badges[status] || { text: status, cls: 'badge-active' };
+    }
+
+    function getCardClass(status) {
+      var classes = {
+        'закрыт': 'status-closed',
+        'выдача': 'status-withdrawal',
+        'выдано': 'status-paid',
+        'реинвест': 'status-reinvest',
+        'реинвестировано': 'status-reinvested'
+      };
+      return classes[status] || '';
+    }
+
+    function chooseAction(action, row) {
+      var msg = action === 'withdrawal'
+        ? 'Выбрать выдачу денег? Вы получите деньги после пополнения кассы.'
+        : 'Выбрать реинвест? Полная сумма перейдёт в новый портфель с новой целью x2.';
+
+      if (!confirm(msg)) return;
+
+      var fn = action === 'withdrawal' ? 'investorChooseWithdrawal' : 'investorChooseReinvest';
+
+      fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        body: JSON.stringify({
+          action: fn,
+          password: currentPassword,
+          row: row
+        })
+      })
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(r) {
+        if (r.success) {
+          alert(r.message);
+          refreshData();
+        } else {
+          alert(r.error);
+        }
+      })
+      .catch(function(e) {
+        alert('Ошибка: ' + e.message);
+      });
+    }
+
+    function refreshData() {
+      fetch(API_URL + '?action=loginInvestor&password=' + encodeURIComponent(currentPassword), {
+        method: 'GET',
+        redirect: 'follow'
+      })
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(d) {
+        showData(d);
+      });
+    }
+
+    // --- General Portfolio Tab ---
+    function loadGeneralPortfolio() {
+      fetch(API_URL + '?action=getGeneralPortfolio', {
+        method: 'GET',
+        redirect: 'follow'
+      })
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(data) {
+        showGeneralPortfolio(data);
+      })
+      .catch(function() {
+        document.getElementById('generalList').innerHTML = '<div class="loading-spinner">Ошибка загрузки</div>';
+      });
+    }
+
+    function showGeneralPortfolio(data) {
+      document.getElementById('generalFund').textContent = fmt(data.totalFund) + ' тг';
+      var list = document.getElementById('generalList');
+      list.innerHTML = '';
+
+      if (data.investors.length === 0) {
+        list.innerHTML = '<div style="text-align:center;color:#888;padding:20px">Нет инвесторов</div>';
+        return;
+      }
+
+      for (var i = 0; i < data.investors.length; i++) {
+        var inv = data.investors[i];
+        var card = document.createElement('div');
+        card.className = 'investor-card';
+
+        var activeCount = 0;
+        for (var j = 0; j < inv.portfolios.length; j++) {
+          if (inv.portfolios[j].status === 'активный') activeCount++;
+        }
+
+        var html =
+          '<div class="inv-header">' +
+            '<div class="inv-name">' + inv.name + '</div>' +
+            '<div class="inv-share">' + (inv.totalShare * 100).toFixed(1) + '%</div>' +
+          '</div>' +
+          '<div class="inv-meta">Вложено: ' + fmt(inv.totalInvested) + ' тг | Активных: ' + activeCount + '</div>' +
+          '<div class="inv-portfolios">';
+
+        for (var j = 0; j < inv.portfolios.length; j++) {
+          var pf = inv.portfolios[j];
+          var isActive = pf.status === 'активный';
+          html +=
+            '<div class="inv-pf-row">' +
+              '<div class="inv-pf-amount">' + fmt(pf.opened) + ' тг</div>' +
+              '<div class="inv-pf-share">' + (pf.share ? (pf.share * 100).toFixed(1) + '%' : '—') + '</div>' +
+              '<div class="inv-pf-status' + (isActive ? '' : ' inactive') + '">' + pf.status + '</div>' +
+            '</div>';
+        }
+
+        html += '</div>';
+        card.innerHTML = html;
+        list.appendChild(card);
+      }
+    }
+
+    // --- Tab switching ---
+    function switchTab(tab) {
+      document.getElementById('myTab').classList.toggle('hidden', tab !== 'my');
+      document.getElementById('generalTab').classList.toggle('hidden', tab !== 'general');
+      document.getElementById('tabMy').classList.toggle('active', tab === 'my');
+      document.getElementById('tabGeneral').classList.toggle('active', tab === 'general');
+    }
+
+    function logout() {
+      document.getElementById('dataSection').classList.add('hidden');
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('passwordInput').value = '';
+      currentPassword = '';
+      currentData = null;
+      switchTab('my');
+    }
+
+    function fmt(n) { return n ? Math.round(n).toLocaleString('ru-RU') : '0'; }
+  </script>
+</body>
+</html>

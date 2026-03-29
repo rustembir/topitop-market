@@ -117,7 +117,8 @@
 
   <!-- Login -->
   <div id="loginSection" class="login-box">
-    <input type="text" id="passwordInput" placeholder="Введите код" inputmode="numeric" autocomplete="off">
+    <input type="tel" id="phoneInput" placeholder="Номер телефона" inputmode="tel" autocomplete="off" style="margin-bottom:8px">
+    <input type="text" id="passwordInput" placeholder="Пароль" inputmode="numeric" autocomplete="off">
     <button onclick="login()">Войти</button>
     <div id="error"></div>
   </div>
@@ -160,20 +161,27 @@
     // API Configuration
     var API_URL = 'https://script.google.com/macros/s/AKfycbyRB5a3uGqBtfnZEsILuburRpwc8eqmaK9zUb-k90uTT7-6J6_fkGlrmpGWSX0F52iWQA/exec';
 
+    var currentPhone = '';
     var currentPassword = '';
     var currentData = null;
 
+    document.getElementById('phoneInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') document.getElementById('passwordInput').focus();
+    });
     document.getElementById('passwordInput').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') login();
     });
 
     function login() {
+      var phone = document.getElementById('phoneInput').value.trim();
       var pwd = document.getElementById('passwordInput').value.trim();
-      if (!pwd) { document.getElementById('error').textContent = 'Введите код!'; return; }
+      if (!phone) { document.getElementById('error').textContent = 'Введите номер телефона!'; return; }
+      if (!pwd) { document.getElementById('error').textContent = 'Введите пароль!'; return; }
+      currentPhone = phone;
       currentPassword = pwd;
       document.getElementById('error').textContent = '';
 
-      fetch(API_URL + '?action=loginInvestor&password=' + encodeURIComponent(pwd), {
+      fetch(API_URL + '?action=loginInvestor&phone=' + encodeURIComponent(phone) + '&password=' + encodeURIComponent(pwd), {
         method: 'GET',
         redirect: 'follow'
       })
@@ -226,16 +234,16 @@
             'Первоначальный вклад: <span>' + fmt(p.initialInvestment) + ' тг</span><br>' +
             'Рабочий капитал: <span>' + fmt(p.opened) + ' тг</span><br>' +
             'Доля: <span>' + (p.share ? (p.share * 100).toFixed(2) + '%' : '—') + '</span><br>' +
-            'Цель x2: <span>' + fmt(p.goal) + ' тг</span><br>' +
+            'Цель +30%: <span>' + fmt(p.goal) + ' тг</span><br>' +
             'Дата: <span>' + (p.date || '—') + '</span>' +
           '</div>' +
           '<div class="progress-bar"><div class="fill" style="width:' + progress + '%"></div></div>' +
-          '<div class="progress-label">' + Math.round(progress) + '% к цели x2</div>';
+          '<div class="progress-label">' + Math.round(progress) + '% к цели +30%</div>';
 
         // Action buttons for closed portfolios
         if (p.status === 'закрыт') {
           html += '<div class="action-section">' +
-            '<div class="action-title">Цель x2 достигнута! Выберите:</div>' +
+            '<div class="action-title">Цель +30% достигнута! Выберите:</div>' +
             '<div class="action-btns">' +
               '<button class="action-btn withdrawal" onclick="chooseAction(\'withdrawal\',' + p.row + ')">Выдача денег</button>' +
               '<button class="action-btn reinvest" onclick="chooseAction(\'reinvest\',' + p.row + ')">Реинвест</button>' +
@@ -266,7 +274,7 @@
     function getStatusBadge(status) {
       var badges = {
         'активный': { text: 'Активный', cls: 'badge-active' },
-        'закрыт': { text: 'Цель x2!', cls: 'badge-x2' },
+        'закрыт': { text: 'Цель +30%!', cls: 'badge-x2' },
         'выдача': { text: 'Выдача', cls: 'badge-withdrawal' },
         'выдано': { text: 'Выдано', cls: 'badge-paid' },
         'реинвест': { text: 'Реинвест', cls: 'badge-reinvest' },
@@ -289,13 +297,13 @@
     function chooseAction(action, row) {
       var msg = action === 'withdrawal'
         ? 'Выбрать выдачу денег? Вы получите деньги после пополнения кассы.'
-        : 'Выбрать реинвест? Полная сумма перейдёт в новый портфель с новой целью x2.';
+        : 'Выбрать реинвест? Полная сумма перейдёт в новый портфель с новой целью +30%.';
 
       if (!confirm(msg)) return;
 
       var fn = action === 'withdrawal' ? 'investorChooseWithdrawal' : 'investorChooseReinvest';
 
-      fetch(API_URL + '?action=' + encodeURIComponent(fn) + '&password=' + encodeURIComponent(currentPassword) + '&row=' + encodeURIComponent(row), {
+      fetch(API_URL + '?action=' + encodeURIComponent(fn) + '&phone=' + encodeURIComponent(currentPhone) + '&password=' + encodeURIComponent(currentPassword) + '&row=' + encodeURIComponent(row), {
         method: 'GET',
         redirect: 'follow'
       })
@@ -316,7 +324,7 @@
     }
 
     function refreshData() {
-      fetch(API_URL + '?action=loginInvestor&password=' + encodeURIComponent(currentPassword), {
+      fetch(API_URL + '?action=loginInvestor&phone=' + encodeURIComponent(currentPhone) + '&password=' + encodeURIComponent(currentPassword), {
         method: 'GET',
         redirect: 'follow'
       })
@@ -401,7 +409,9 @@
     function logout() {
       document.getElementById('dataSection').classList.add('hidden');
       document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('phoneInput').value = '';
       document.getElementById('passwordInput').value = '';
+      currentPhone = '';
       currentPassword = '';
       currentData = null;
       switchTab('my');

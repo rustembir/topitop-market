@@ -91,8 +91,9 @@
 
   <!-- Mode tabs -->
   <div class="mode-tabs">
-    <div class="mode-tab active" id="tabPhoto" onclick="switchMode('photo')">Сфотографировать</div>
-    <div class="mode-tab" id="tabManual" onclick="switchMode('manual')">Ввод вручную</div>
+    <div class="mode-tab active" id="tabPhoto" onclick="switchMode('photo')">Фото</div>
+    <div class="mode-tab" id="tabManual" onclick="switchMode('manual')">Ввод</div>
+    <div class="mode-tab" id="tabStatuses" onclick="switchMode('statuses')">Статусы</div>
   </div>
 
   <!-- Photo scan section -->
@@ -119,7 +120,7 @@
   <div id="manualSection" style="display:none">
     <div class="manual-section">
       <div class="manual-row">
-        <input type="text" id="manualCode" placeholder="Напр: 0001 или 1" autocomplete="off" inputmode="text">
+        <input type="text" id="manualCode" placeholder="Код товара (себестоимость)" autocomplete="off" inputmode="numeric">
         <button onclick="submitManual()">Найти</button>
       </div>
     </div>
@@ -137,6 +138,12 @@
       <div class="type-btn direct" id="btnDirect" onclick="setType('direct')">Партнёр<br><small>(-10% склад)</small></div>
     </div>
 
+    <div id="partnerField" class="field" style="display:none">
+      <label>Телефон партнёра</label>
+      <input type="tel" id="cfPartnerPhone" placeholder="Номер телефона" inputmode="tel">
+      <div id="partnerName" style="font-size:12px;color:#4ade80;margin-top:4px"></div>
+    </div>
+
     <div class="field">
       <label>Цена продажи</label>
       <input type="number" id="cfPrice" class="price-input" inputmode="numeric">
@@ -152,8 +159,22 @@
       </select>
     </div>
 
+    <div class="field">
+      <label>Номер заказа (Kaspi)</label>
+      <input type="text" id="cfOrderNum" placeholder="Необязательно" inputmode="text">
+    </div>
+
     <button class="confirm-btn" onclick="confirmSale()">Подтвердить продажу</button>
     <button class="cancel-btn" onclick="cancelConfirm()">Отмена</button>
+  </div>
+
+  <!-- Statuses section -->
+  <div id="statusesSection" style="display:none;width:100%;max-width:500px;padding:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:14px;font-weight:600;color:#94a3b8">Последние продажи</span>
+      <button onclick="loadRecentSales()" style="padding:6px 12px;background:#3b82f6;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer">Обновить</button>
+    </div>
+    <div id="salesStatusList" style="font-size:13px;color:#64748b">Загрузка...</div>
   </div>
 
   <div class="result">
@@ -179,10 +200,15 @@
     function switchMode(mode) {
       document.getElementById('tabPhoto').classList.toggle('active', mode === 'photo');
       document.getElementById('tabManual').classList.toggle('active', mode === 'manual');
+      document.getElementById('tabStatuses').classList.toggle('active', mode === 'statuses');
       document.getElementById('photoSection').style.display = mode === 'photo' ? '' : 'none';
       document.getElementById('manualSection').style.display = mode === 'manual' ? '' : 'none';
+      document.getElementById('statusesSection').style.display = mode === 'statuses' ? '' : 'none';
       if (mode === 'manual') {
         setTimeout(function() { document.getElementById('manualCode').focus(); }, 100);
+      }
+      if (mode === 'statuses') {
+        loadRecentSales();
       }
     }
 
@@ -346,6 +372,8 @@
       document.getElementById('btnMp').classList.toggle('active', t === 'mp');
       document.getElementById('btnDirect').classList.toggle('active', t === 'direct');
       document.getElementById('cfStatus').value = (t === 'mp') ? 'на доставке' : 'завершён';
+      document.getElementById('partnerField').style.display = (t === 'direct') ? '' : 'none';
+      if (t === 'mp') { document.getElementById('cfPartnerPhone').value = ''; document.getElementById('partnerName').textContent = ''; }
     }
 
     function cancelConfirm() {
@@ -362,7 +390,10 @@
       showStatus('Записываю...', 'loading');
       document.getElementById('confirmCard').classList.remove('show');
 
-      fetch(API_URL + '?action=registerSale&barcode=' + encodeURIComponent(currentBarcode) + '&price=' + encodeURIComponent(price) + '&clientType=' + encodeURIComponent(currentType) + '&clientName=' + encodeURIComponent('') + '&status=' + encodeURIComponent(status), {
+      var partnerPhone = document.getElementById('cfPartnerPhone').value.trim();
+      var orderNum = document.getElementById('cfOrderNum').value.trim();
+
+      fetch(API_URL + '?action=registerSale&barcode=' + encodeURIComponent(currentBarcode) + '&price=' + encodeURIComponent(price) + '&clientType=' + encodeURIComponent(currentType) + '&clientName=' + encodeURIComponent('') + '&status=' + encodeURIComponent(status) + '&partnerPhone=' + encodeURIComponent(partnerPhone) + '&orderNumber=' + encodeURIComponent(orderNum), {
         method: 'GET',
         redirect: 'follow'
       })
@@ -399,9 +430,9 @@
       var c = document.getElementById('resultCard');
       c.className = 'result-card show';
       document.getElementById('resProduct').textContent = r.product;
-      document.getElementById('resDetails').textContent = 'Продажа: ' + fmt(r.price) + ' | МП: ' + fmt(r.mpCommission) + ' | Склад: ' + fmt(r.warehouse) + ' | Себест: ' + fmt(r.cost);
-      document.getElementById('resProfit').textContent = '+' + fmt(r.profit) + ' чистая прибыль';
-      document.getElementById('resStatus').textContent = 'Касса: ' + fmt(r.kassa) + ' | Статус: ' + r.status;
+      document.getElementById('resDetails').textContent = 'Продажа: ' + fmt(r.price) + ' | МП: ' + fmt(r.mpCommission) + ' | Склад: ' + fmt(r.warehouse);
+      document.getElementById('resProfit').textContent = '';
+      document.getElementById('resStatus').textContent = 'Статус: ' + r.status;
       document.getElementById('resError').textContent = '';
     }
 
@@ -430,7 +461,7 @@
         var it = scanHistory[i];
         var d = document.createElement('div');
         d.className = 'hi';
-        d.innerHTML = '<div><span class="time">' + it.time + '</span> ' + it.product + ' — ' + fmt(it.price) + ' <span style="color:#64748b;font-size:11px">[' + it.status + ']</span></div><div class="hip">+' + fmt(it.profit) + '</div>';
+        d.innerHTML = '<div><span class="time">' + it.time + '</span> ' + it.product + ' — ' + fmt(it.price) + ' <span style="color:#64748b;font-size:11px">[' + it.status + ']</span></div>';
         c.appendChild(d);
       }
     }
@@ -445,6 +476,55 @@
     function hideStatus() { document.getElementById('statusBar').className = 'status-bar'; }
     function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    // --- Recent Sales / Status Management ---
+    function loadRecentSales() {
+      var list = document.getElementById('salesStatusList');
+      list.innerHTML = '<div style="color:#64748b;font-size:12px">Загрузка...</div>';
+      fetch(API_URL + '?action=getRecentSales&limit=20', { method: 'GET', redirect: 'follow' })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (!d.success || !d.sales.length) { list.innerHTML = '<div style="color:#64748b">Нет продаж</div>'; return; }
+        var html = '';
+        for (var i = 0; i < d.sales.length; i++) {
+          var s = d.sales[i];
+          html += '<div style="background:#1e293b;border-radius:8px;padding:10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">' +
+            '<div><span style="color:#64748b;font-size:11px">' + s.date + '</span> ' + s.barcode + ' — ' + fmt(s.price) +
+            (s.orderNumber ? ' <span style="color:#60a5fa;font-size:10px">#' + s.orderNumber + '</span>' : '') + '</div>' +
+            '<select onchange="changeStatus(' + s.row + ',this.value)" style="padding:4px 6px;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:4px;font-size:11px">' +
+            '<option value="на доставке"' + (s.status === 'на доставке' ? ' selected' : '') + '>На дост.</option>' +
+            '<option value="выдан"' + (s.status === 'выдан' ? ' selected' : '') + '>Выдан</option>' +
+            '<option value="завершён"' + (s.status === 'завершён' ? ' selected' : '') + '>Завершён</option>' +
+            '<option value="возврат"' + (s.status === 'возврат' ? ' selected' : '') + '>Возврат</option>' +
+            '</select></div>';
+        }
+        list.innerHTML = html;
+      })
+      .catch(function() { list.innerHTML = '<div style="color:#f87171">Ошибка загрузки</div>'; });
+    }
+
+    function changeStatus(row, newStatus) {
+      showStatus('Обновляю статус...', 'loading');
+      fetch(API_URL + '?action=updateSaleStatus&row=' + encodeURIComponent(row) + '&status=' + encodeURIComponent(newStatus), { method: 'GET', redirect: 'follow' })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.success) { showStatus('Статус обновлён!', 'success'); }
+        else { showStatus(d.error, 'error'); }
+      })
+      .catch(function() { showStatus('Ошибка!', 'error'); });
+    }
+
+    // --- Partner phone lookup ---
+    document.getElementById('cfPartnerPhone').addEventListener('blur', function() {
+      var phone = this.value.trim();
+      if (!phone) { document.getElementById('partnerName').textContent = ''; return; }
+      fetch(API_URL + '?action=lookupPartnerByPhone&phone=' + encodeURIComponent(phone), { method: 'GET', redirect: 'follow' })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        document.getElementById('partnerName').textContent = d.found ? '✓ ' + d.name : '✗ Не найден';
+        document.getElementById('partnerName').style.color = d.found ? '#4ade80' : '#f87171';
+      });
+    });
 
     // Load cycle info
     fetch(API_URL + '?action=getCycleInfo', {

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TOPITOP">
+  <link rel="apple-touch-icon" href="data:image/jpeg;base64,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">
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVE9QSVRPUCBNQVJLRVQiLCJzaG9ydF9uYW1lIjoiVE9QSVRPUCIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGYxNzJhIiwidGhlbWVfY29sb3IiOiIjMWU0MGFmIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2UvanBlZztiYXNlNjQsLzlqLzRBQVFTa1pKUmdBQkFRQUFBUUFCQUFELzJ3QkRBQWdHQmdjR0JRZ0hCd2NKQ1FnS0RCUU5EQXNMREJrU0V3OFVIUm9mSGgwYUhCd2dKQzRuSUNJc0l4d2NLRGNwTERBeE5EUTBIeWM1UFRneVBDNHpOREwvMndCREFRa0pDUXdMREJnTkRSZ3lJUndoTWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qTC93QUFSQ0FDQUFJQURBU0lBQWhFQkF4RUIvOFFBSEFBQUF3RUJBUUVCQVFBQUFBQUFBQUFBQUFZSEJRUUJBd0lJLzhRQVJSQUFBUU1EQUFZR0JRY0pDUUVBQUFBQUFRQUNBd1FGRVFZSEVpRXhzUk0wUVZGeGNoUWlZWE9SQlRLQmtxSEJ3aFlqUWxKVWNvT1QwUlVsTlRaRVJXS3kwbVAveEFBYUFRQURBUUVCQVFBQUFBQUFBQUFBQUFBRUJRWUFBd0VDLzhRQU14RUFBUU1DQWdZSUJnTUJBQUFBQUFBQUFRQUNBd1FSQlJJaE1VRnhnYkVUSWpOUmthSFI0UVlrTWpWaDhISkNjdi8yZ0FNQXdFQUFoRURFUUEvQUwraENGbGtJUVNBTW5ncFpwVHJKa2txWktHeFNCc1RDV3ZxZ01seC93Q0hjUGIyOWlKcHFXU3Bma2pDNHp6c2dabmNxZytXT01aZTlyUjN1T0Y4L1RLWDlvaCt1RkF4VlQxVW5TVkU4c3p6dkxwSGx4KzFhdERRMU5hU0tXbWttSTQ5R3duQ1l5WU9JbTNlL3dBdmRUei9BSWhmbXlzaXZ4OWxhUFM2YjlvaSt1RWVsVTU0VHhmWENsTGJGZFFQOE5xZjVSWDNqc2wwQjMyNm8vbEpOVU1FWDBtNkpoeGVlVFhDUjQraXFBcUlEd21qK3NGK2hORWVFalByQlR1RzBYQVl6UXpqK0d0T250MVkwRE5MS1BGaVJUNHBOSDlNUlBqNkp2Qks2VFdMSnk2Um42N2ZpdlE1cnVEZ2ZBcGFFTWtUUjBrYm0rSXd2aEs4czN0Y1FlOEhDVXYrS0h4dnl2aDgvWk1tVXVjYUNtMUNWS0xTUjlOS0k2MTIzQ1RqcE8xdmozaE5UWEI3UTVwQmFSa0VkcW82R3Zpckk4OGZFYlF1VTBENFRaeTlRaENOWEZDRUlXV1NSclN2cjdQb202R0I1YlBYUDZBT0hFTnhseCtBeDlLaU5LN2dxUHJ4ZVIvWVRjN2laemo2R0tZMHJ1Q3FzSWFHVTRJMW02VTRpTDYxdlVwMjVHTUJ3WEVENHF1WDI2ZmtsYnFLM1cyTmpIT2FTWHVHY1l4ayswa3FPMFR2bEVQbmJ6Q3Ayc3AyelhXLzNiK1lYeGlGbnpSc2RxMHBKRVREVFRTeDZIYUJmZVYrclJwcFhtNHdpNFRNZFRPT3kvRVlHejdkeW9USkdTc0Q0M05jMDd3NXB5Q29iRzdJQzBxYVY3Y0JyM0Fkd2NRcDJ0YzJNM0FYZkRjVWxZM0xMMXVLc1JPQmtyRXJiczhWWFIwc2pkaG93NDRCeVVtUXlTT0dESTgrTGl0YWwzWVVyaWVKeVpNa2ZWL3U2b3FlbzZValFtYWhxblZnZERPQTdJem5Dd3E0ZEc5N1AxU1F0VzA5WlBsS3g3bWZsTTNuS1FWOGpwNktLV1EzZG1JdnRzbmRLTzFJQ3dhMTI0cHAwSnVMcXUxeVUwanN1cFg3SThwM2o3d2srdGR1SzJkWHJpYTI0ak83WWpQMnVSbncrNHNxQUJ0VFd2aURxTnpqc3R6c241Q0VLNFV1aENFTExLUGE4K05oOFovd0tZVXA0S25hOWVOaDhaL3dLVzB6bFZZWjNadkhtbGxkdFc1Ukg1UkQ1Mjh3cWRyUE9LMjIrN2Z6Q2xsQzc1VEQ3eHZNS29hMGppdHRudTVPWVhHdVBieDhVa3Q4bk4venpTbEMvZ3RPbU85Wk50ZEMrc2diVU8yWVRJMFNFZGpjN3o4RlM2TzFhSlZOUXlDbXFoSksvd0NhMFRuSlU3WE1MellMalFVN3BkUkF0K1NzR21jTnkyS1hzV3BKYWRINk9Yb3BaZWprQUIyWFNuSzRNUXRxNUcwN3RxRUgxVG5PUW92RktkMFF6RWp4VlRTUkdNZ0ZiVnA2eWZLVmhYVTRxcC9PZWEzTFQxaytRckF1eCtWeitjODBybjA0ZEYremxRMGc3WTdrdVZ6dHhXMXE1T2ErNWU3ajV1V0RYTzNPVzVxMk9hMjUrU1BtNUg0R1BtRzhlU2QxdytRZnc1aFVSQ0VLM1VjaENFTExLUGE5T05oOForVEZLNmRWT0dkMmJ4NXBiWGFpdGFpNnpEN3h2TUttNjJIWXI3WDdxVG1GTWFMck1QbmJ6Q3BldHM0cjdYN3VUbTFjSzg5dXppa3pSOHJOdzVwS3BuNFRYb2c3YTBtb04vNlovd0NwU1pUdjNoT0doaHpwTlErYy93RFVwRFZIckJDVVE3Wm04Sm8wa09MKy93QWpPUy9OSHdScEwvbUIvdTJjbDVSOEFvWEZmdXYzcXNnKzZkNlk3UjFnK1VwZXUzVzUvTzdtbUcwZFlQbEtYcnQxeWZ6dTVvQ2IrT2kvWnlvYVA3NTNCTEZkd0szZFd2WHJuNUkrYmxoVjM2UzNOV25YN3A1SStia3d3VHZEZjhBYkU4cis0UDRjd3FNaENGYXFNUWhDRmxsaGEzYmREVjZFUzFiOTB0SEt5U00rTGcwajRPK3hSbGxodThOclpkSmJiVXNvSDQyYWh6ZlZJUEE5K0QzNHdyeHJLWTJUVjNlZzdnSU5vZUljQ0YyM0dtaHJ0QnFpSFpIUlNVQjJRT0h6TWo3azBwS3gwRWJSYTRKOUVKVVJDUUhjdjU1aUphNXJnY0VISVBjVllLaVd4YXhiTFNpYTRNb3JqQnZMWEViVFNSNnd3Y2JUVGpPNUkraVdndGZwUkErcWJQSFNVYkhiSFN2WVhGN3UwTkdSdUhmbGNXa2VqMCtqVjFORFVTTm1CWUpHU3RiZ09hZlllQjNJeXRkRksvSzEzV2FrTWZTd1JsNzJYWTVPVWVyQ21ZYy9sSEFmNFkvOUxSZzFmMDhXUDc4aGQrNFAvU20xcXQxYmNDNDBkRFVWRFduRGpEQ1hBSHhHNWJFVUVrRWhqbGpkRzlwdzVqMjdKSGlDcHV0SWFPc0xyMWo0YmdtRzEvN0tvY09pRU1XTVhXSS91aitxMFlMREhGd3I0M2ZRUDZwQ3BXNXh1K3hidEczQUdBcE9ycWFZWHpRMzRsUGFRdFAwaXljSWhUVzJKenpLSkpDTndDVXE1eGZJOTU0dUpKV2swZXF1RDBhc3VBYytqbzVab3duODdscldud3lSbjZFbGtubXJuTmhnanMxbXdYT3ZhU3FTbHlSSE84NjBzM0Fob080a2tnQU5CSkpQQUFEaVV5YXZhU3BvN2xjNDZxQ1NHVG80aVdTREJHZG9qSysraXRBMlM5VHpUcy9PVXJjTmE0Zk5jZHhQamdFZlNWcldtcUV1bDE3aXh2QWl4NEFFZmVxTEI2UVJ0am1jZEpKRnVCOUVUVzFqbk1rZ2FOQUFQbUV4SVFoVkNuVUlRaFpaTHVuTm1yYi9valcyNmdjMFR5YkpEWEhBZUE0RXR6Mlp3djNicVdxdDJna05MY0MwMUVGQnNTN0p5QVF3N3M5cTMwZmFjVmtsRm9iY3BZd2RwMGZSNUhZSEVOSitCWGVKem5sc0kvUHN1VXRtdGM4L2hjdXJkekRvTFFCZ3dXbDRkNDdaUy9yUXNWd3VOWmJxbWlwWlp4c21BbUp1MFd1SkJHZlp4M3JvMVRWanBMVFhVVHM3TUV3ZTN3Y09IMkpocmRPTkhxR1owVWxlSHZhY09FVEMvQjhSdVJNN1h4MWI4Z3ZwUG1nQVlwcU5vbGRsQkE4bHJXdTN3V3ExMDFEVHh0WkhER0dnTkhiMm54SjNwUnYxcWp1V25kTFN2Sll5YUFPa0xkeElidGNQYnV3dTBheDlIVHdublA4QnlXSzNTZzFtbEVOMW80eTFrRFF5TnNuRnpkK2M5MmNsS3FrWlc5ZGFwcXFkeld0YTRIU05TWnJob2hzU1J1dFRXTllkem1TUE9CN2M3eXVkOXVucGF0dEcxN0h6TzJRSEJwRFFUMjQ5aSswV21rMHYrampBOTRUOXlHM0I5VGNXMXBhR3VCSHFqaGdLWnhKMUNiRnV1NHZyMWJVZkFZeWJzWGZVMmdVVkhsMVZMTVQ2cnRzTkhIdXdCaGIwVWJJb1dSeGdOWTFvYTBEc0FXYmMzT3JLQUdrMlpINXpzYlFCKzFhVVFJaVlIRUVob0J4M3BuUVFSeFZNcGhhQXdodGlOUjEzUmIzRXNGenAwcFhzY3BHbDEyajdINWRqd2RqNzB4UlcrbGhycHEyT0ZyYWlkb2JKSU9MZ09DOWlvcVdHcWxxbzRJMnp6WUVrZ0c5MkYwSStscCtoWmxjYjZTZkVyMmVicEhYR2pRQjRCQ0VJUks0SVFoQ3l5emJ0WktlOENJVkUxWEgwUkphYWFwZkZuUGZza1orbGRYb2NMcUgwT1ZwbmgyT2pjSmp0bDR4ajFpZUs2RUwzTWJXWGxnc096V3VQUitDckFwYUdscE1tUWVqQjVjZmE3UEhkM0pUdlZoc09rTkZWUzZOUXh5WEpoRG5NWTkwWXdUdk95ZDJmZ3FRdkEwRGdBTXJzMmR6U1hhYjcrYUdscFd5TnlHMlhkcDRmandVR2owUjBqYS9mWnFyNE4vcXRXbDBhdnNaRzNhYWtBZXh2OVZaVUxoVURwL3FRYk1IaFliZ255OUZLSVdQaGYwY3JURzhjV3ZHQ1BvSzJhUnpjRExtL0ZQTTFOQlVBQ2FDT1VEOWRnZHpYemJicUZoeTJqcDJuMlJOSDNLZG53SXlIUSszRDNUR0NJUkZMY0lxS2w3MjB0TjB3WUJselpXZ2IvRmROdnA3bFRYT04wc1VrY0xzN1RXK3ZudXlSdUdPS1kydGF4dXkxb2FPNERDOVhha3dHbnAzTmt1UzRiZG5nalhWTGlDM1l1VnRJOXRhYWowcWN0SVA1b2tiUEpkU0VKMDFnYUxCY0NTZGFFSVF2cGVMLzlrPSIsInNpemVzIjoiMTI4eDEyOCIsInR5cGUiOiJpbWFnZS9qcGVnIn1dfQ==">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;color:#333;padding:0;max-width:600px;margin:0 auto}
+
+    /* Header */
+    .header{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:24px;text-align:center}
+    .header h1{font-size:20px;margin-bottom:4px}
+    .header p{opacity:.9;font-size:13px}
+
+    /* Login */
+    .login-box{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin:16px}
+    .login-box input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;font-size:18px;text-align:center;letter-spacing:4px;margin-bottom:12px}
+    .login-box input::placeholder{letter-spacing:0;font-size:14px}
+    .login-box button{width:100%;padding:12px;background:#667eea;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+    #error{color:#c62828;text-align:center;padding:8px;font-size:14px}
+
+    /* Main content */
+    .welcome{text-align:center;padding:12px 0 4px;font-size:18px;font-weight:600;color:#333;margin:0 16px}
+    .cycle-info{text-align:center;padding:6px;background:#e8eaf6;border-radius:8px;margin:0 16px 12px;font-size:14px;color:#3949ab}
+
+    /* Tabs */
+    .tab-bar{display:flex;margin:0 16px 12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .tab{flex:1;padding:12px;text-align:center;font-size:14px;font-weight:600;cursor:pointer;color:#888;transition:all .2s}
+    .tab.active{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+
+    /* Stats */
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px 12px}
+    .stat-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .stat-card .label{font-size:11px;color:#888;margin-bottom:3px;text-transform:uppercase}
+    .stat-card .value{font-size:20px;font-weight:700}
+    .green .value{color:#2e7d32}
+    .blue .value{color:#1565c0}
+    .orange .value{color:#e65100}
+    .purple .value{color:#6a1b9a}
+
+    /* Portfolio list */
+    .pf-section{margin:0 16px 12px}
+    .pf-section h3{font-size:15px;margin-bottom:10px;color:#555}
+
+    /* Portfolio card */
+    .pf-card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:10px;border-left:4px solid #667eea}
+    .pf-card.status-closed{border-left-color:#f59e0b;background:#fffbeb}
+    .pf-card.status-withdrawal{border-left-color:#e65100;opacity:.85}
+    .pf-card.status-paid{border-left-color:#9e9e9e;opacity:.6}
+    .pf-card.status-reinvest{border-left-color:#1565c0;opacity:.85}
+    .pf-card.status-reinvested{border-left-color:#9e9e9e;opacity:.6}
+    .pf-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .pf-amount{font-size:20px;font-weight:700}
+    .pf-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600}
+    .badge-active{background:#e8f5e9;color:#2e7d32}
+    .badge-x2{background:#fff3cd;color:#856404;animation:pulse 2s infinite}
+    .badge-withdrawal{background:#fff3e0;color:#e65100}
+    .badge-paid{background:#f5f5f5;color:#757575}
+    .badge-reinvest{background:#e3f2fd;color:#1565c0}
+    .badge-reinvested{background:#f5f5f5;color:#757575}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+    .pf-details{font-size:13px;color:#888;line-height:1.7}
+    .pf-details span{color:#333;font-weight:500}
+    .progress-bar{height:6px;background:#e0e0e0;border-radius:3px;margin-top:8px;overflow:hidden}
+    .progress-bar .fill{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);border-radius:3px;transition:width .5s}
+    .progress-label{font-size:11px;color:#888;margin-top:4px;text-align:right}
+
+    /* Action buttons for closed portfolios */
+    .action-section{margin-top:12px;padding-top:12px;border-top:1px dashed #e0e0e0}
+    .action-title{font-size:13px;font-weight:600;color:#856404;margin-bottom:8px}
+    .action-btns{display:flex;gap:8px}
+    .action-btn{flex:1;padding:10px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+    .action-btn.withdrawal{background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
+    .action-btn.withdrawal:active{background:#ffe0b2}
+    .action-btn.reinvest{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9}
+    .action-btn.reinvest:active{background:#bbdefb}
+
+    /* Status messages */
+    .status-msg{margin-top:10px;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:500;text-align:center}
+    .withdrawal-msg{background:#fff3e0;color:#e65100}
+    .reinvest-msg{background:#e3f2fd;color:#1565c0}
+    .paid-msg{background:#f5f5f5;color:#757575}
+    .reinvested-msg{background:#f5f5f5;color:#757575}
+
+    /* General portfolio tab */
+    .general-fund{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin:0 16px 12px;text-align:center}
+    .general-fund .label{font-size:12px;color:#888;text-transform:uppercase;margin-bottom:4px}
+    .general-fund .value{font-size:28px;font-weight:700;color:#667eea}
+
+    .investor-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:10px}
+    .inv-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .inv-name{font-size:16px;font-weight:700}
+    .inv-share{font-size:18px;font-weight:700;color:#667eea}
+    .inv-meta{font-size:13px;color:#888;margin-bottom:8px}
+    .inv-portfolios{border-top:1px solid #f0f0f0;padding-top:8px}
+    .inv-pf-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:12px;color:#666}
+    .inv-pf-row .inv-pf-amount{font-weight:600;color:#333}
+    .inv-pf-row .inv-pf-share{color:#667eea;font-weight:600}
+    .inv-pf-row .inv-pf-status{font-size:11px;padding:1px 6px;border-radius:8px;background:#e8f5e9;color:#2e7d32}
+    .inv-pf-row .inv-pf-status.inactive{background:#f5f5f5;color:#999}
+
+    .hidden{display:none}
+    .logout-btn{width:calc(100% - 32px);margin:0 16px 24px;padding:10px;background:#eee;border:1px solid #ddd;border-radius:8px;cursor:pointer;font-size:14px}
+    .loading-spinner{text-align:center;padding:20px;color:#888;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="header"><h1>Кабинет инвестора</h1><p>Портфели и инвестиции</p></div>
+
+  <!-- Login -->
+  <div id="loginSection" class="login-box">
+    <input type="text" id="passwordInput" placeholder="Введите код" inputmode="numeric" autocomplete="off">
+    <button onclick="login()">Войти</button>
+    <div id="error"></div>
+  </div>
+
+  <!-- Data -->
+  <div id="dataSection" class="hidden">
+    <div class="welcome" id="welcomeName"></div>
+    <div id="cycleInfo" class="cycle-info"></div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <div class="tab active" id="tabMy" onclick="switchTab('my')">Мои портфели</div>
+      <div class="tab" id="tabGeneral" onclick="switchTab('general')">Общий портфель</div>
+    </div>
+
+    <!-- My Portfolios -->
+    <div id="myTab">
+      <div class="stats-grid">
+        <div class="stat-card blue"><div class="label">Вложено</div><div class="value" id="totalInvested">0</div></div>
+        <div class="stat-card purple"><div class="label">Текущая сумма</div><div class="value" id="totalCurrent">0</div></div>
+        <div class="stat-card green"><div class="label">Заработано</div><div class="value" id="totalEarned">0</div></div>
+        <div class="stat-card orange"><div class="label">Портфелей</div><div class="value" id="totalPf">0</div></div>
+      </div>
+      <div class="pf-section"><h3>Мои портфели</h3><div id="pfList"></div></div>
+    </div>
+
+    <!-- General Portfolio -->
+    <div id="generalTab" class="hidden">
+      <div class="general-fund">
+        <div class="label">Общий фонд</div>
+        <div class="value" id="generalFund">0</div>
+      </div>
+      <div class="pf-section"><h3>Все инвесторы</h3><div id="generalList"><div class="loading-spinner">Загрузка...</div></div></div>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Выйти</button>
+  </div>
+
+  <script>
+    var currentPassword = '';
+    var currentData = null;
+
+    document.getElementById('passwordInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') login();
+    });
+
+    function login() {
+      var pwd = document.getElementById('passwordInput').value.trim();
+      if (!pwd) { document.getElementById('error').textContent = 'Введите код!'; return; }
+      currentPassword = pwd;
+      document.getElementById('error').textContent = '';
+      google.script.run
+        .withSuccessHandler(showData)
+        .withFailureHandler(function(e) { document.getElementById('error').textContent = 'Ошибка: ' + e.message; })
+        .loginInvestor(pwd);
+    }
+
+    function showData(d) {
+      if (!d.success) { document.getElementById('error').textContent = d.error; return; }
+      currentData = d;
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('dataSection').classList.remove('hidden');
+      document.getElementById('welcomeName').textContent = d.name;
+      if (d.currentWeek) document.getElementById('cycleInfo').textContent = 'Текущая неделя: ' + d.currentWeek;
+
+      document.getElementById('totalInvested').textContent = fmt(d.totalInvested);
+      document.getElementById('totalCurrent').textContent = fmt(d.totalCurrent);
+      document.getElementById('totalEarned').textContent = (d.earned >= 0 ? '+' : '') + fmt(d.earned);
+      document.getElementById('totalPf').textContent = d.portfolios.length;
+
+      renderMyPortfolios(d.portfolios);
+      loadGeneralPortfolio();
+    }
+
+    function renderMyPortfolios(portfolios) {
+      var list = document.getElementById('pfList');
+      list.innerHTML = '';
+
+      for (var i = 0; i < portfolios.length; i++) {
+        var p = portfolios[i];
+        var progress = p.goal > 0 ? Math.min((p.current / p.goal) * 100, 100) : 0;
+        var badge = getStatusBadge(p.status);
+
+        var card = document.createElement('div');
+        card.className = 'pf-card ' + getCardClass(p.status);
+
+        var html =
+          '<div class="pf-top">' +
+            '<div class="pf-amount">' + fmt(p.current) + ' тг</div>' +
+            '<span class="pf-badge ' + badge.cls + '">' + badge.text + '</span>' +
+          '</div>' +
+          '<div class="pf-details">' +
+            'Первоначальный вклад: <span>' + fmt(p.initialInvestment) + ' тг</span><br>' +
+            'Рабочий капитал: <span>' + fmt(p.opened) + ' тг</span><br>' +
+            'Доля: <span>' + (p.share ? (p.share * 100).toFixed(2) + '%' : '—') + '</span><br>' +
+            'Цель x2: <span>' + fmt(p.goal) + ' тг</span><br>' +
+            'Дата: <span>' + (p.date || '—') + '</span>' +
+          '</div>' +
+          '<div class="progress-bar"><div class="fill" style="width:' + progress + '%"></div></div>' +
+          '<div class="progress-label">' + Math.round(progress) + '% к цели x2</div>';
+
+        // Action buttons for closed portfolios
+        if (p.status === 'закрыт') {
+          html += '<div class="action-section">' +
+            '<div class="action-title">Цель x2 достигнута! Выберите:</div>' +
+            '<div class="action-btns">' +
+              '<button class="action-btn withdrawal" onclick="chooseAction(\'withdrawal\',' + p.row + ')">Выдача денег</button>' +
+              '<button class="action-btn reinvest" onclick="chooseAction(\'reinvest\',' + p.row + ')">Реинвест</button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        // Status messages
+        if (p.status === 'выдача') {
+          html += '<div class="status-msg withdrawal-msg">Ожидание выдачи денег</div>';
+        } else if (p.status === 'реинвест') {
+          html += '<div class="status-msg reinvest-msg">Реинвест в очереди на новый цикл</div>';
+        } else if (p.status === 'выдано') {
+          html += '<div class="status-msg paid-msg">Деньги выданы</div>';
+        } else if (p.status === 'реинвестировано') {
+          html += '<div class="status-msg reinvested-msg">Реинвестировано в новый портфель</div>';
+        }
+
+        card.innerHTML = html;
+        list.appendChild(card);
+      }
+
+      if (portfolios.length === 0) {
+        list.innerHTML = '<div style="text-align:center;color:#888;padding:20px">Нет портфелей</div>';
+      }
+    }
+
+    function getStatusBadge(status) {
+      var badges = {
+        'активный': { text: 'Активный', cls: 'badge-active' },
+        'закрыт': { text: 'Цель x2!', cls: 'badge-x2' },
+        'выдача': { text: 'Выдача', cls: 'badge-withdrawal' },
+        'выдано': { text: 'Выдано', cls: 'badge-paid' },
+        'реинвест': { text: 'Реинвест', cls: 'badge-reinvest' },
+        'реинвестировано': { text: 'Реинвестировано', cls: 'badge-reinvested' }
+      };
+      return badges[status] || { text: status, cls: 'badge-active' };
+    }
+
+    function getCardClass(status) {
+      var classes = {
+        'закрыт': 'status-closed',
+        'выдача': 'status-withdrawal',
+        'выдано': 'status-paid',
+        'реинвест': 'status-reinvest',
+        'реинвестировано': 'status-reinvested'
+      };
+      return classes[status] || '';
+    }
+
+    function chooseAction(action, row) {
+      var msg = action === 'withdrawal'
+        ? 'Выбрать выдачу денег? Вы получите деньги после пополнения кассы.'
+        : 'Выбрать реинвест? Полная сумма перейдёт в новый портфель с новой целью x2.';
+
+      if (!confirm(msg)) return;
+
+      var fn = action === 'withdrawal' ? 'investorChooseWithdrawal' : 'investorChooseReinvest';
+
+      google.script.run
+        .withSuccessHandler(function(r) {
+          if (r.success) {
+            alert(r.message);
+            refreshData();
+          } else {
+            alert(r.error);
+          }
+        })
+        .withFailureHandler(function(e) { alert('Ошибка: ' + e.message); })
+        [fn](currentPassword, row);
+    }
+
+    function refreshData() {
+      google.script.run.withSuccessHandler(showData).loginInvestor(currentPassword);
+    }
+
+    // --- General Portfolio Tab ---
+    function loadGeneralPortfolio() {
+      google.script.run
+        .withSuccessHandler(showGeneralPortfolio)
+        .withFailureHandler(function() {
+          document.getElementById('generalList').innerHTML = '<div class="loading-spinner">Ошибка загрузки</div>';
+        })
+        .getGeneralPortfolio();
+    }
+
+    function showGeneralPortfolio(data) {
+      document.getElementById('generalFund').textContent = fmt(data.totalFund) + ' тг';
+      var list = document.getElementById('generalList');
+      list.innerHTML = '';
+
+      if (data.investors.length === 0) {
+        list.innerHTML = '<div style="text-align:center;color:#888;padding:20px">Нет инвесторов</div>';
+        return;
+      }
+
+      for (var i = 0; i < data.investors.length; i++) {
+        var inv = data.investors[i];
+        var card = document.createElement('div');
+        card.className = 'investor-card';
+
+        var activeCount = 0;
+        for (var j = 0; j < inv.portfolios.length; j++) {
+          if (inv.portfolios[j].status === 'активный') activeCount++;
+        }
+
+        var html =
+          '<div class="inv-header">' +
+            '<div class="inv-name">' + inv.name + '</div>' +
+            '<div class="inv-share">' + (inv.totalShare * 100).toFixed(1) + '%</div>' +
+          '</div>' +
+          '<div class="inv-meta">Вложено: ' + fmt(inv.totalInvested) + ' тг | Активных: ' + activeCount + '</div>' +
+          '<div class="inv-portfolios">';
+
+        for (var j = 0; j < inv.portfolios.length; j++) {
+          var pf = inv.portfolios[j];
+          var isActive = pf.status === 'активный';
+          html +=
+            '<div class="inv-pf-row">' +
+              '<div class="inv-pf-amount">' + fmt(pf.opened) + ' тг</div>' +
+              '<div class="inv-pf-share">' + (pf.share ? (pf.share * 100).toFixed(1) + '%' : '—') + '</div>' +
+              '<div class="inv-pf-status' + (isActive ? '' : ' inactive') + '">' + pf.status + '</div>' +
+            '</div>';
+        }
+
+        html += '</div>';
+        card.innerHTML = html;
+        list.appendChild(card);
+      }
+    }
+
+    // --- Tab switching ---
+    function switchTab(tab) {
+      document.getElementById('myTab').classList.toggle('hidden', tab !== 'my');
+      document.getElementById('generalTab').classList.toggle('hidden', tab !== 'general');
+      document.getElementById('tabMy').classList.toggle('active', tab === 'my');
+      document.getElementById('tabGeneral').classList.toggle('active', tab === 'general');
+    }
+
+    function logout() {
+      document.getElementById('dataSection').classList.add('hidden');
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('passwordInput').value = '';
+      currentPassword = '';
+      currentData = null;
+      switchTab('my');
+    }
+
+    function fmt(n) { return n ? Math.round(n).toLocaleString('ru-RU') : '0'; }
+  </script>
+</body>
+</html>

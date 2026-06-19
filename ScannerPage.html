@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TOPITOP">
+  <link rel="apple-touch-icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCACAAIADASIAAhEBAxEB/8QAHAAAAwEBAQEBAQAAAAAAAAAAAAYHBQQBAwII/8QARRAAAQMDAAYGBQcJCQEAAAAAAQACAwQFEQYHEiExsRM0QVFxchQiYXORBTKBkqHBwhYjQlJUcoOT0RUlNTZERWKy0mP/xAAaAQADAQEBAQAAAAAAAAAAAAAEBQYAAwEC/8QAMxEAAQMCAgYIBgMBAAAAAAAAAQACAwQRBRIhMUFxgbETIjNRkaHR4QYkMjVh8HJCcv/2gAMAwEAAhEDEQA/AL+hCFlkIQSAMngpZpTrJkkqZKGxSBsTCWvqgMlx/wCHcPb29iJpqWSpfkjC4zzsgZncqg+WOMZe9rR3uOF8/TKX9oh+uFAxVT1UnSVE8szzvLpHlx+1atDQ1NaSKWmkmI49GwnCYyYOIm3e/wAvdTz/AIhfmysivx9laPS6b9oi+uEelU54TxfXClLbFdQP8Nqf5RX3jsl0B326o/lJNUMEX0m6JhxeeTXCR4+iqAqIDwmj+sF+hNEeEjPrBTuG0XAYzQzj+GtOnt1Y0DNLKPFiRT4pNH9MRPj6JvBK6TWLJy6Rn67fivQ5ruDgfApaEMkTR0kbm+IwvhK8s3tcQe8HCUv+KHxvyvh8/ZMmUucaCm1CVKLSR9NKI6123CTjpO1vj3hNTXB7Q5pBaRkEdqo6GvirI88fEbQuU0D4TZy9QhCNXFCEIWWSRrSvr7Pom6GB5bPXP6AOHENxlx+Ax9KiNK7gqPrxeR/YTc7iZzj6GKY0ruCqsIaGU4I1m6U4iL61vUp25GMBwXED4quX26fklbqK3W2NjHOaSXuGcYxk+0kqO0TvlEPnbzCp2sp2zXW/3b+YXxiFnzRsdq0pJETDTTSx6HaBfeV+rRppXm4wi4TMdTOOy/EYGz7dyoTJGSsD43Nc07w5pyCobG7IC0qaV7cBr3AdwcQp2tc2M3AXfDcUlY3LL1uKsROBkrErbs8VXR0sjdhow44ByUmQySOGDI8+Lital3YUrieJyZMkfV/u6oqeo6UjQmahqnVgdDOA7IznCwq4dG97P1SQtW09ZPlKx7mflM3nKQV8jp6KKWQ3dmIvtsndKO1ICwa124pp0JuLqu1yU0jsupX7I8p3j7wk+tduK2dXria24jO7YjP2uRnw+4sqABtTWviDqNzjstzsn5CEK4UuhCELLKPa8+Nh8Z/wKYUp4Kna9eNh8Z/wKW0zlVYZ3ZvHmlldtW5RH5RD528wqdrPOK22+7fzCllC75TD7xvMKoa0jittnu5OYXGuPbx8Ukt8nN/zzSlC/gtOmO9ZNtdC+sgbUO2YTI0SEdjc7z8FS6O1aJVNQyCmqhJK/wCa0TnJU7XMLzYLjQU7pdRAt+SsGmcNy2KXsWpJadH6OXopZejkAB2XSnK4MQtq5G07tqEH1TnOQovFKd0QzEjxVTSRGMgFbVp6yfKVhXU4qp/Oea3LT1k+QrAux+Vz+c80rn04dF+zlQ0g7Y7kuVztxW1q5Oa+5e7j5uWDXO3OW5q2Oa25+SPm5H4GPmG8eSd1w+Qfw5hURCEK3UchCELLKPa9ONh8Z+TFK6dVOGd2bx5pbXaitai6zD7xvMKm62HYr7X7qTmFMaLrMPnbzCpets4r7X7uTm1cK89uzikzR8rNw5pKpn4TXog7a0moN/6Z/wCpSZTv3hOGhhzpNQ+c/wDUpDVHrBCUQ7Zm8Jo0kOL+/wAjOS/NHwRpL/mB/u2cl5R8AoXFfuv3qsg+6d6Y7R1g+Upeu3W5/O7mmG0dYPlKXrt1yfzu5oCb+Oi/ZyoaP753BLFdwK3dWvXrn5I+blhV36S3NWnX7p5I+bkwwTvDf8AbE8r+4P4cwqMhCFaqMQhCFllHtenGw+M/wCBSyn3Kq68gdmxOxu2ph9jFKoexVGG92bx5pbXaitOj61D7xvMKk63j8vtXupObVNqPrMPvG8wqTrf6/aj/8AKTm1DYge2ZxSiPusvDmp/Tn1gmC3TSxTMmhkdHI05a5pwQl2n+ctyPccFTdck+g4l6Y8Xhyeo6mapl6WeV0khxlzzkld9HwCX6TiFv0fAKIrzckqpoDc3THZ+snyFL1265P53c0w2frB8pS9duuVHndzQs38dF+zlT0f3zuCWK3g5b2rTr108kfNywa3g5b2rTr108kfNyY4H3hv+2J3X9wk4cwqKhCFaqMQhCFllha3bdDV6ES1b90tHKySM+Lg0j4O+xRllhu8NrZdJbbUsoH42ahzfVIPA9+D34wrxrKY2TV3eg7gINoeIcCF23GmhrtBqiHZHRSUB2QOHzMj7k0pKx0EbRa4J9EJURCQHcv55iJa5rgcEHIPcVYKiWxaxbLSia4MorjBvLXEbTSR6wwcbTTjO5I+iWgtfpRA+qbPHSUbHbHSvYXF7u0NGRuHflcWkej0+jV1NDUSNmBYJGStbgOafYeB3IytdFK/K13WakMfSwRl72XY5OUerCmYc/lHAf4Y/9LRg1f08WP78hd+4P/Sm1qt1bcC40dDUVDWnDjDCXAHxG5bEUEkEhjljdG9pw5j27JHiCputIaOsLr1j4bgmG1/7KocOiEMWMXWI/uj+q0YLDHFwr43fQP6pCpW5xu+xbtG3AGApOrqaYXzQ34lPaQtP0iycIhTW2JzzKJJCNwCUq5xfI954uJJWk0equD0asuAc+jo5Zown87lrWnwyRn6ElknmrnNhgjs1mwXOvaSqSlyRHO860s3AhoO4kkgANBJJPAADiUyavaSpo7lc46qCSGTo4iWSDBGdojK++itA2S9TzTs/OUrcNa4fNcdxPjgEfSVrWmqEul17ixvAix4AEfeqLB6QRtjmcdJJFuB9ETW1jnMkgaNAAPmExIQhVCnUIQhZZLunNmrb/ojW26gc0TybJDXHAeA4Etz2Zwv3bqWqt2gkNLcC01EFBsS7JyAQw7s9q30vacVklFobcpYwdp0fR5HYHENJ+BXeJznlsI/PsuUtmtc8/hcurdzDoLQBgwWl4d47ZS/rQsVwuNZbqmipZZxsmAmJu0WuJBGfZx3ro1TVjpLTXUTs7MEwe3wcOH2JhrdONHqGZ0UleHvacOETC/B8RuRM7Xx1b8gvpPmgAYpqNoldlBA8lrWu3wWq101DTxtZHDGGgNHb2nxJ3pRv1qjuWndLSvJYyaAOkLdxIbtcPbuwu0ax9HTwnnP8ByWK3Sg1mlEN1o4y1kDQyNsnFzd+c92clKqkZW9dapqqdzWta4HSNSZrhohsSRutTWNYdzmSPOB7c7yud9unpattG17HzO2QHBpDQT249i+0Wmk0v+jjA94T9yG3B9TcW1paGuBHqjhgKZxJ1CbFuu4vr1bUfAYybsXfU2gUVHl1VLMT6rtsNHHuwBhb0UbIoWRxgNY1oa0DsAWbc3OrKAGk2ZH5zsbQB+1aUQIiYHEEhoBx3pnQQRxVMphaAwhtiNR13Rb3EsFzp0pXscpGl12j7H5djwdj70xRW+lhrpq2OFraidobJIOLgOC9ioqWGqlqo4I2zzYEkgG92F0I+lp+hZlcb6SfEr2ebpHXGjQB4BCEIRK4IQhCyyzbtZKe8CIVE1XH0RJaaapfFnPfskZ+ldXocLqH0OVpnh2OjcJjtl4xj1ieK6EL3MbWXlgsOzWuPR+CrApaGlpMmQejB5cfa7PHd3JTvVhsOkNFVS6NQxyXJhDnMY90YwTvOyd2fgqQvA0DgAMrs2dzSXab7+aGlpWyNyG2Xdp4fjwUGj0R0ja/fZqr4N/qtWl0avsZG3aakAexv9VZULhUDp/qQbMHhYbgny9FKIWPhf0crTG8cWvGCPoK2aRzcDLm/FPM1NBUACaCOUD9dgdzXzbbqFhy2jp2n2RNH3KdnwIyHQ+3D3TGCIRFLcIqKl720tN0wYBlzZWgb/FdNvp7lTXON0sUkcLs7TW+vnuyRuGOKY2taxuy1oaO4DC9XakwGnp3NkuS4bdngjXVLiC3YuVtI9taaj0qctIP5okbPJdSEJ01gaLBcCSdaEIQvpeL/9k=">
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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">
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVE9QSVRPUCBNQVJLRVQiLCJzaG9ydF9uYW1lIjoiVE9QSVRPUCIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMGYxNzJhIiwidGhlbWVfY29sb3IiOiIjMWU0MGFmIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2UvanBlZztiYXNlNjQsLzlqLzRBQVFTa1pKUmdBQkFRQUFBUUFCQUFELzJ3QkRBQWdHQmdjR0JRZ0hCd2NKQ1FnS0RCUU5EQXNMREJrU0V3OFVIUm9mSGgwYUhCd2dKQzRuSUNJc0l4d2NLRGNwTERBeE5EUTBIeWM1UFRneVBDNHpOREwvMndCREFRa0pDUXdMREJnTkRSZ3lJUndoTWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qSXlNakl5TWpJeU1qTC93QUFSQ0FDQUFJQURBU0lBQWhFQkF4RUIvOFFBSEFBQUF3RUJBUUVCQVFBQUFBQUFBQUFBQUFZSEJRUUJBd0lJLzhRQVJSQUFBUU1EQUFZR0JRY0pDUUVBQUFBQUFRQUNBd1FGRVFZSEVpRXhzUk0wUVZGeGNoUWlZWE9SQlRLQmtxSEJ3aFlqUWxKVWNvT1QwUlVsTlRaRVJXS3kwbVAveEFBYUFRQURBUUVCQVFBQUFBQUFBQUFBQUFBRUJRWUFBd0VDLzhRQU14RUFBUU1DQWdZSUJnTUJBQUFBQUFBQUFRQUNBd1FSQlJJaE1VRnhnYkVUSWpOUmthSFI0UVlrTWpWaDhISkNjdi8yZ0FNQXdFQUFoRURFUUEvQUwraENGbGtJUVNBTW5ncFpwVHJKa2txWktHeFNCc1RDV3ZxZ01seC93Q0hjUGIyOWlKcHFXU3Bma2pDNHp6c2dabmNxZytXT01aZTlyUjN1T0Y4L1RLWDlvaCt1RkF4VlQxVW5TVkU4c3p6dkxwSGx4KzFhdERRMU5hU0tXbWttSTQ5R3duQ1l5WU9JbTNlL3dBdmRUei9BSWhmbXlzaXZ4OWxhUFM2YjlvaSt1RWVsVTU0VHhmWENsTGJGZFFQOE5xZjVSWDNqc2wwQjMyNm8vbEpOVU1FWDBtNkpoeGVlVFhDUjQraXFBcUlEd21qK3NGK2hORWVFalByQlR1RzBYQVl6UXpqK0d0T250MVkwRE5MS1BGaVJUNHBOSDlNUlBqNkp2Qks2VFdMSnk2Um42N2ZpdlE1cnVEZ2ZBcGFFTWtUUjBrYm0rSXd2aEs4czN0Y1FlOEhDVXYrS0h4dnl2aDgvWk1tVXVjYUNtMUNWS0xTUjlOS0k2MTIzQ1RqcE8xdmozaE5UWEI3UTVwQmFSa0VkcW82R3Zpckk4OGZFYlF1VTBENFRaeTlRaENOWEZDRUlXV1NSclN2cjdQb202R0I1YlBYUDZBT0hFTnhseCtBeDlLaU5LN2dxUHJ4ZVIvWVRjN2laemo2R0tZMHJ1Q3FzSWFHVTRJMW02VTRpTDYxdlVwMjVHTUJ3WEVENHF1WDI2ZmtsYnFLM1cyTmpIT2FTWHVHY1l4ayswa3FPMFR2bEVQbmJ6Q3Ayc3AyelhXLzNiK1lYeGlGbnpSc2RxMHBKRVREVFRTeDZIYUJmZVYrclJwcFhtNHdpNFRNZFRPT3kvRVlHejdkeW9USkdTc0Q0M05jMDd3NXB5Q29iRzdJQzBxYVY3Y0JyM0Fkd2NRcDJ0YzJNM0FYZkRjVWxZM0xMMXVLc1JPQmtyRXJiczhWWFIwc2pkaG93NDRCeVVtUXlTT0dESTgrTGl0YWwzWVVyaWVKeVpNa2ZWL3U2b3FlbzZValFtYWhxblZnZERPQTdJem5Dd3E0ZEc5N1AxU1F0VzA5WlBsS3g3bWZsTTNuS1FWOGpwNktLV1EzZG1JdnRzbmRLTzFJQ3dhMTI0cHAwSnVMcXUxeVUwanN1cFg3SThwM2o3d2srdGR1SzJkWHJpYTI0ak83WWpQMnVSbncrNHNxQUJ0VFd2aURxTnpqc3R6c241Q0VLNFV1aENFTExLUGE4K05oOFovd0tZVXA0S25hOWVOaDhaL3dLVzB6bFZZWjNadkhtbGxkdFc1Ukg1UkQ1Mjh3cWRyUE9LMjIrN2Z6Q2xsQzc1VEQ3eHZNS29hMGppdHRudTVPWVhHdVBieDhVa3Q4bk4venpTbEMvZ3RPbU85Wk50ZEMrc2diVU8yWVRJMFNFZGpjN3o4RlM2TzFhSlZOUXlDbXFoSksvd0NhMFRuSlU3WE1MellMalFVN3BkUkF0K1NzR21jTnkyS1hzV3BKYWRINk9Yb3BaZWprQUIyWFNuSzRNUXRxNUcwN3RxRUgxVG5PUW92RktkMFF6RWp4VlRTUkdNZ0ZiVnA2eWZLVmhYVTRxcC9PZWEzTFQxaytRckF1eCtWeitjODBybjA0ZEYremxRMGc3WTdrdVZ6dHhXMXE1T2ErNWU3ajV1V0RYTzNPVzVxMk9hMjUrU1BtNUg0R1BtRzhlU2QxdytRZnc1aFVSQ0VLM1VjaENFTExLUGE5T05oOForVEZLNmRWT0dkMmJ4NXBiWGFpdGFpNnpEN3h2TUttNjJIWXI3WDdxVG1GTWFMck1QbmJ6Q3BldHM0cjdYN3VUbTFjSzg5dXppa3pSOHJOdzVwS3BuNFRYb2c3YTBtb04vNlovd0NwU1pUdjNoT0doaHpwTlErYy93RFVwRFZIckJDVVE3Wm04Sm8wa09MKy93QWpPUy9OSHdScEwvbUIvdTJjbDVSOEFvWEZmdXYzcXNnKzZkNlk3UjFnK1VwZXUzVzUvTzdtbUcwZFlQbEtYcnQxeWZ6dTVvQ2IrT2kvWnlvYVA3NTNCTEZkd0szZFd2WHJuNUkrYmxoVjM2UzNOV25YN3A1SStia3d3VHZEZjhBYkU4cis0UDRjd3FNaENGYXFNUWhDRmxsaGEzYmREVjZFUzFiOTB0SEt5U00rTGcwajRPK3hSbGxodThOclpkSmJiVXNvSDQyYWh6ZlZJUEE5K0QzNHdyeHJLWTJUVjNlZzdnSU5vZUljQ0YyM0dtaHJ0QnFpSFpIUlNVQjJRT0h6TWo3azBwS3gwRWJSYTRKOUVKVVJDUUhjdjU1aUphNXJnY0VISVBjVllLaVd4YXhiTFNpYTRNb3JqQnZMWEViVFNSNnd3Y2JUVGpPNUkraVdndGZwUkErcWJQSFNVYkhiSFN2WVhGN3UwTkdSdUhmbGNXa2VqMCtqVjFORFVTTm1CWUpHU3RiZ09hZlllQjNJeXRkRksvSzEzV2FrTWZTd1JsNzJYWTVPVWVyQ21ZYy9sSEFmNFkvOUxSZzFmMDhXUDc4aGQrNFAvU20xcXQxYmNDNDBkRFVWRFduRGpEQ1hBSHhHNWJFVUVrRWhqbGpkRzlwdzVqMjdKSGlDcHV0SWFPc0xyMWo0YmdtRzEvN0tvY09pRU1XTVhXSS91aitxMFlMREhGd3I0M2ZRUDZwQ3BXNXh1K3hidEczQUdBcE9ycWFZWHpRMzRsUGFRdFAwaXljSWhUVzJKenpLSkpDTndDVXE1eGZJOTU0dUpKV2swZXF1RDBhc3VBYytqbzVab3duODdscldud3lSbjZFbGtubXJuTmhnanMxbXdYT3ZhU3FTbHlSSE84NjBzM0Fob080a2tnQU5CSkpQQUFEaVV5YXZhU3BvN2xjNDZxQ1NHVG80aVdTREJHZG9qSysraXRBMlM5VHpUcy9PVXJjTmE0Zk5jZHhQamdFZlNWcldtcUV1bDE3aXh2QWl4NEFFZmVxTEI2UVJ0am1jZEpKRnVCOUVUVzFqbk1rZ2FOQUFQbUV4SVFoVkNuVUlRaFpaTHVuTm1yYi9valcyNmdjMFR5YkpEWEhBZUE0RXR6Mlp3djNicVdxdDJna05MY0MwMUVGQnNTN0p5QVF3N3M5cTMwZmFjVmtsRm9iY3BZd2RwMGZSNUhZSEVOSitCWGVKem5sc0kvUHN1VXRtdGM4L2hjdXJkekRvTFFCZ3dXbDRkNDdaUy9yUXNWd3VOWmJxbWlwWlp4c21BbUp1MFd1SkJHZlp4M3JvMVRWanBMVFhVVHM3TUV3ZTN3Y09IMkpocmRPTkhxR1owVWxlSHZhY09FVEMvQjhSdVJNN1h4MWI4Z3ZwUG1nQVlwcU5vbGRsQkE4bHJXdTN3V3ExMDFEVHh0WkhER0dnTkhiMm54SjNwUnYxcWp1V25kTFN2Sll5YUFPa0xkeElidGNQYnV3dTBheDlIVHdublA4QnlXSzNTZzFtbEVOMW80eTFrRFF5TnNuRnpkK2M5MmNsS3FrWlc5ZGFwcXFkeld0YTRIU05TWnJob2hzU1J1dFRXTllkem1TUE9CN2M3eXVkOXVucGF0dEcxN0h6TzJRSEJwRFFUMjQ5aSswV21rMHYrampBOTRUOXlHM0I5VGNXMXBhR3VCSHFqaGdLWnhKMUNiRnV1NHZyMWJVZkFZeWJzWGZVMmdVVkhsMVZMTVQ2cnRzTkhIdXdCaGIwVWJJb1dSeGdOWTFvYTBEc0FXYmMzT3JLQUdrMlpINXpzYlFCKzFhVVFJaVlIRUVob0J4M3BuUVFSeFZNcGhhQXdodGlOUjEzUmIzRXNGenAwcFhzY3BHbDEyajdINWRqd2RqNzB4UlcrbGhycHEyT0ZyYWlkb2JKSU9MZ09DOWlvcVdHcWxxbzRJMnp6WUVrZ0c5MkYwSStscCtoWmxjYjZTZkVyMmVicEhYR2pRQjRCQ0VJUks0SVFoQ3l5emJ0WktlOENJVkUxWEgwUkphYWFwZkZuUGZza1orbGRYb2NMcUgwT1ZwbmgyT2pjSmp0bDR4ajFpZUs2RUwzTWJXWGxnc096V3VQUitDckFwYUdscE1tUWVqQjVjZmE3UEhkM0pUdlZoc09rTkZWUzZOUXh5WEpoRG5NWTkwWXdUdk95ZDJmZ3FRdkEwRGdBTXJzMmR6U1hhYjcrYUdscFd5TnlHMlhkcDRmandVR2owUjBqYS9mWnFyNE4vcXRXbDBhdnNaRzNhYWtBZXh2OVZaVUxoVURwL3FRYk1IaFliZ255OUZLSVdQaGYwY3JURzhjV3ZHQ1BvSzJhUnpjRExtL0ZQTTFOQlVBQ2FDT1VEOWRnZHpYemJicUZoeTJqcDJuMlJOSDNLZG53SXlIUSszRDNUR0NJUkZMY0lxS2w3MjB0TjB3WUJselpXZ2IvRmROdnA3bFRYT04wc1VrY0xzN1RXK3ZudXlSdUdPS1kydGF4dXkxb2FPNERDOVhha3dHbnAzTmt1UzRiZG5nalhWTGlDM1l1VnRJOXRhYWowcWN0SVA1b2tiUEpkU0VKMDFnYUxCY0NTZGFFSVF2cGVMLzlrPSIsInNpemVzIjoiMTI4eDEyOCIsInR5cGUiOiJpbWFnZS9qcGVnIn1dfQ==">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+    .header{width:100%;padding:14px;text-align:center;background:linear-gradient(135deg,#1e40af,#7c3aed)}
+    .header h1{font-size:18px;font-weight:600}
+    .header .sub{font-size:12px;opacity:.8;margin-top:2px}
+
+    /* Scanner mode tabs */
+    .mode-tabs{display:flex;gap:0;margin:12px 12px 0;max-width:500px;width:calc(100% - 24px);background:#1e293b;border-radius:10px;overflow:hidden}
+    .mode-tab{flex:1;padding:12px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;color:#64748b;transition:all .2s;border:none;background:none}
+    .mode-tab.active{background:#3b82f6;color:#fff;border-radius:10px}
+
+    /* Camera section */
+    .scan-section{width:100%;max-width:500px;padding:12px}
+    .scan-area{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;background:#1e293b;border-radius:12px;border:2px dashed #334155;text-align:center}
+    .scan-area .icon{font-size:48px;margin-bottom:12px}
+    .scan-area .text{font-size:14px;color:#94a3b8;margin-bottom:16px;line-height:1.5}
+    .scan-btn{padding:16px 28px;background:#3b82f6;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;max-width:300px}
+    .scan-btn:active{background:#2563eb;transform:scale(.97)}
+    .scan-status{font-size:12px;color:#64748b;margin-top:12px}
+    .scan-preview{width:100%;max-width:300px;margin-top:12px;border-radius:8px;display:none}
+    .scan-preview.show{display:block}
+    .scan-tips{font-size:11px;color:#475569;margin-top:14px;line-height:1.6;text-align:left;max-width:280px}
+
+    /* Hidden file input */
+    #photoInput{display:none}
+
+    /* Manual input */
+    .manual-section{width:100%;max-width:500px;padding:0 12px 12px}
+    .manual-row{display:flex;gap:8px;margin-top:8px}
+    .manual-row input{flex:1;padding:12px;border:2px solid #334155;border-radius:8px;background:#1e293b;color:#fff;font-size:18px;text-align:center}
+    .manual-row input:focus{border-color:#3b82f6;outline:none}
+    .manual-row button{padding:12px 20px;background:#3b82f6;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+
+    /* Confirmation card */
+    .card{display:none;background:#1e293b;border-radius:12px;padding:20px;margin:0 12px 12px;border:2px solid #3b82f6;max-width:500px;width:calc(100% - 24px)}
+    .card.show{display:block}
+    .card h3{font-size:15px;color:#93c5fd;margin-bottom:12px}
+    .card .pname{font-size:20px;font-weight:700;margin-bottom:4px}
+    .card .pmeta{font-size:13px;color:#94a3b8;margin-bottom:16px}
+    .field{margin-bottom:14px}
+    .field label{display:block;font-size:12px;color:#94a3b8;margin-bottom:4px}
+    .field input,.field select{width:100%;padding:12px;border:2px solid #334155;border-radius:8px;background:#0f172a;color:#f8fafc;font-size:16px}
+    .field input:focus,.field select:focus{border-color:#3b82f6;outline:none}
+    .price-input{font-size:22px!important;font-weight:700;text-align:center}
+    .type-btns{display:flex;gap:8px;margin-bottom:14px}
+    .type-btn{flex:1;padding:12px;border:2px solid #334155;border-radius:8px;background:#0f172a;color:#94a3b8;font-size:14px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s}
+    .type-btn.active{border-color:#3b82f6;color:#f8fafc;background:#1e3a5f}
+    .type-btn.mp.active{border-color:#f59e0b;color:#fbbf24;background:#451a03}
+    .type-btn.direct.active{border-color:#22c55e;color:#4ade80;background:#052e16}
+    .confirm-btn{width:100%;padding:16px;background:#22c55e;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:700;cursor:pointer}
+    .confirm-btn:active{background:#16a34a}
+    .cancel-btn{width:100%;padding:10px;background:none;color:#94a3b8;border:1px solid #334155;border-radius:8px;font-size:14px;cursor:pointer;margin-top:8px}
+
+    .result{width:100%;max-width:500px;padding:0 12px 12px}
+    .result-card{display:none;background:#1e293b;border-radius:12px;padding:16px;border-left:4px solid #22c55e}
+    .result-card.show{display:block}
+    .result-card.error{border-left-color:#ef4444}
+    .r-product{font-size:16px;font-weight:700}
+    .r-details{font-size:13px;color:#94a3b8;margin-top:4px}
+    .r-profit{font-size:22px;font-weight:700;color:#22c55e;margin-top:6px}
+    .r-status{font-size:12px;color:#60a5fa;margin-top:2px}
+    .r-error{color:#f87171;font-size:15px}
+    .history{width:100%;max-width:500px;padding:0 12px 24px}
+    .history h3{font-size:13px;color:#475569;margin-bottom:6px}
+    .hi{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#1e293b;border-radius:6px;margin-bottom:4px;font-size:13px}
+    .hi .time{color:#64748b;font-size:11px}
+    .hi .hip{color:#22c55e;font-weight:600}
+    .status-bar{position:fixed;top:0;left:0;right:0;padding:8px;text-align:center;font-size:13px;font-weight:600;z-index:100;display:none}
+    .status-bar.loading{display:block;background:#f59e0b;color:#000}
+    .status-bar.success{display:block;background:#22c55e;color:#000}
+    .status-bar.error{display:block;background:#ef4444;color:#fff}
+  </style>
+</head>
+<body>
+  <div id="statusBar" class="status-bar"></div>
+  <div class="header"><h1>Сканер продаж</h1><div class="sub" id="cycleInfo">Загрузка...</div></div>
+
+  <!-- Mode tabs -->
+  <div class="mode-tabs">
+    <div class="mode-tab active" id="tabPhoto" onclick="switchMode('photo')">Сфотографировать</div>
+    <div class="mode-tab" id="tabManual" onclick="switchMode('manual')">Ввод вручную</div>
+  </div>
+
+  <!-- Photo scan section -->
+  <div id="photoSection">
+    <div class="scan-section">
+      <div class="scan-area">
+        <div class="icon">&#128247;</div>
+        <div class="text">Сфотографируйте штрихкод — система распознает код автоматически</div>
+        <button class="scan-btn" onclick="takePhoto()">Сфотографировать штрихкод</button>
+        <img id="scanPreview" class="scan-preview">
+        <div class="scan-status" id="scanStatus"></div>
+        <div class="scan-tips">
+          Советы для точного распознавания:<br>
+          &#8226; Держите телефон ровно, параллельно штрихкоду<br>
+          &#8226; Штрихкод должен занимать большую часть кадра<br>
+          &#8226; Хорошее освещение, без бликов и теней
+        </div>
+      </div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" capture="environment">
+  </div>
+
+  <!-- Manual input -->
+  <div id="manualSection" style="display:none">
+    <div class="manual-section">
+      <div class="manual-row">
+        <input type="text" id="manualCode" placeholder="Напр: 0001 или 1" autocomplete="off" inputmode="text">
+        <button onclick="submitManual()">Найти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation card -->
+  <div class="card" id="confirmCard">
+    <h3>Новая продажа</h3>
+    <div class="pname" id="cfProduct"></div>
+    <div class="pmeta" id="cfMeta"></div>
+
+    <div class="field"><label>Тип продажи</label></div>
+    <div class="type-btns">
+      <div class="type-btn mp active" id="btnMp" onclick="setType('mp')">Маркетплейс<br><small>(-29% МП -10% склад)</small></div>
+      <div class="type-btn direct" id="btnDirect" onclick="setType('direct')">Партнёр<br><small>(-10% склад)</small></div>
+    </div>
+
+    <div class="field">
+      <label>Цена продажи</label>
+      <input type="number" id="cfPrice" class="price-input" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label>Статус</label>
+      <select id="cfStatus">
+        <option value="на доставке">На доставке</option>
+        <option value="выдан">Выдан</option>
+        <option value="завершён">Завершён</option>
+        <option value="возврат">Возврат</option>
+      </select>
+    </div>
+
+    <button class="confirm-btn" onclick="confirmSale()">Подтвердить продажу</button>
+    <button class="cancel-btn" onclick="cancelConfirm()">Отмена</button>
+  </div>
+
+  <div class="result">
+    <div class="result-card" id="resultCard">
+      <div class="r-product" id="resProduct"></div>
+      <div class="r-details" id="resDetails"></div>
+      <div class="r-profit" id="resProfit"></div>
+      <div class="r-status" id="resStatus"></div>
+      <div class="r-error" id="resError"></div>
+    </div>
+  </div>
+
+  <div class="history"><h3>Последние продажи</h3><div id="historyList"><div style="color:#475569;font-size:12px">Нет продаж</div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js"></script>
+  <script>
+    var isProcessing = false, currentBarcode = '', currentType = 'mp', scanHistory = [];
+
+    // --- Mode switching ---
+    function switchMode(mode) {
+      document.getElementById('tabPhoto').classList.toggle('active', mode === 'photo');
+      document.getElementById('tabManual').classList.toggle('active', mode === 'manual');
+      document.getElementById('photoSection').style.display = mode === 'photo' ? '' : 'none';
+      document.getElementById('manualSection').style.display = mode === 'manual' ? '' : 'none';
+      if (mode === 'manual') {
+        setTimeout(function() { document.getElementById('manualCode').focus(); }, 100);
+      }
+    }
+
+    // --- Photo scanning with QuaggaJS ---
+    function takePhoto() {
+      document.getElementById('photoInput').click();
+    }
+
+    document.getElementById('photoInput').addEventListener('change', function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+
+      var status = document.getElementById('scanStatus');
+      var preview = document.getElementById('scanPreview');
+      status.textContent = 'Распознаю штрихкод...';
+      showStatus('Распознаю штрихкод...', 'loading');
+
+      // Show preview
+      var fileReader = new FileReader();
+      fileReader.onload = function(ev) {
+        preview.src = ev.target.result;
+        preview.classList.add('show');
+        // Scan after image is loaded
+        scanImageWithQuagga(ev.target.result);
+      };
+      fileReader.readAsDataURL(file);
+    });
+
+    function scanImageWithQuagga(imageSrc) {
+      var status = document.getElementById('scanStatus');
+
+      Quagga.decodeSingle({
+        src: imageSrc,
+        numOfWorkers: 0,
+        locate: true,
+        inputStream: {
+          size: 1920
+        },
+        decoder: {
+          readers: [
+            'code_128_reader',
+            'ean_reader',
+            'ean_8_reader',
+            'code_39_reader',
+            'upc_reader',
+            'upc_e_reader',
+            'i2of5_reader',
+            'codabar_reader'
+          ],
+          multiple: false
+        },
+        locator: {
+          patchSize: 'medium',
+          halfSample: true
+        }
+      }, function(result) {
+        document.getElementById('photoInput').value = '';
+
+        if (result && result.codeResult && result.codeResult.code) {
+          var code = result.codeResult.code;
+          status.textContent = 'Найден код: ' + code;
+          hideStatus();
+          if (navigator.vibrate) navigator.vibrate(100);
+          lookup(code.trim());
+        } else {
+          // Try again with different settings
+          retryWithLargerSize(document.getElementById('scanPreview').src);
+        }
+      });
+    }
+
+    function retryWithLargerSize(imageSrc) {
+      var status = document.getElementById('scanStatus');
+
+      Quagga.decodeSingle({
+        src: imageSrc,
+        numOfWorkers: 0,
+        locate: true,
+        inputStream: {
+          size: 800
+        },
+        decoder: {
+          readers: ['code_128_reader', 'ean_reader', 'code_39_reader'],
+          multiple: false
+        },
+        locator: {
+          patchSize: 'large',
+          halfSample: false
+        }
+      }, function(result) {
+        if (result && result.codeResult && result.codeResult.code) {
+          var code = result.codeResult.code;
+          status.textContent = 'Найден код: ' + code;
+          hideStatus();
+          if (navigator.vibrate) navigator.vibrate(100);
+          lookup(code.trim());
+        } else {
+          status.textContent = 'Штрихкод не распознан. Попробуйте сфотографировать ближе и ровнее.';
+          showStatus('Не распознан — попробуйте ещё', 'error');
+        }
+      });
+    }
+
+    // --- Manual input ---
+    function submitManual() {
+      var input = document.getElementById('manualCode');
+      var code = input.value.trim();
+      if (!code) return;
+      input.value = '';
+      lookup(code);
+    }
+    document.getElementById('manualCode').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') submitManual();
+    });
+
+    // --- Product lookup ---
+    function lookup(bc) {
+      if (isProcessing) return;
+      isProcessing = true;
+      showStatus('Поиск: ' + bc, 'loading');
+      google.script.run
+        .withSuccessHandler(function(p) {
+          isProcessing = false;
+          hideStatus();
+          if (p.found) {
+            showConfirm(p);
+          } else {
+            showError(p.error);
+            showStatus(p.error, 'error');
+          }
+        })
+        .withFailureHandler(function(e) {
+          isProcessing = false;
+          showError(e.message);
+          showStatus('Ошибка!', 'error');
+        })
+        .lookupProduct(bc);
+    }
+
+    // --- Confirmation ---
+    function showConfirm(p) {
+      currentBarcode = p.barcode;
+      document.getElementById('cfProduct').textContent = p.name || p.barcode;
+      document.getElementById('cfMeta').textContent = 'Код: ' + p.barcode + ' | Себестоимость: ' + fmt(p.cost);
+      document.getElementById('cfPrice').value = p.defaultPrice;
+      setType('mp');
+      document.getElementById('confirmCard').classList.add('show');
+      document.getElementById('resultCard').className = 'result-card';
+      setTimeout(function() { document.getElementById('cfPrice').select(); }, 100);
+      if (navigator.vibrate) navigator.vibrate(100);
+    }
+
+    function setType(t) {
+      currentType = t;
+      document.getElementById('btnMp').classList.toggle('active', t === 'mp');
+      document.getElementById('btnDirect').classList.toggle('active', t === 'direct');
+      document.getElementById('cfStatus').value = (t === 'mp') ? 'на доставке' : 'завершён';
+    }
+
+    function cancelConfirm() {
+      document.getElementById('confirmCard').classList.remove('show');
+      currentBarcode = '';
+    }
+
+    function confirmSale() {
+      var price = Number(document.getElementById('cfPrice').value);
+      if (!price || price <= 0) { showStatus('Введите цену!', 'error'); return; }
+      if (!currentBarcode) return;
+      var status = document.getElementById('cfStatus').value;
+      isProcessing = true;
+      showStatus('Записываю...', 'loading');
+      document.getElementById('confirmCard').classList.remove('show');
+      google.script.run
+        .withSuccessHandler(function(r) {
+          isProcessing = false;
+          if (r.success) {
+            showResult(r);
+            addHistory(r);
+            showStatus('Продажа записана!', 'success');
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+          } else {
+            showError(r.error);
+            showStatus(r.error, 'error');
+          }
+          currentBarcode = '';
+        })
+        .withFailureHandler(function(e) {
+          isProcessing = false;
+          showError(e.message);
+          showStatus('Ошибка!', 'error');
+          currentBarcode = '';
+        })
+        .registerSale(currentBarcode, price, currentType, '', status);
+    }
+
+    document.getElementById('cfPrice').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') confirmSale();
+    });
+
+    // --- Results ---
+    function showResult(r) {
+      var c = document.getElementById('resultCard');
+      c.className = 'result-card show';
+      document.getElementById('resProduct').textContent = r.product;
+      document.getElementById('resDetails').textContent = 'Продажа: ' + fmt(r.price) + ' | МП: ' + fmt(r.mpCommission) + ' | Склад: ' + fmt(r.warehouse) + ' | Себест: ' + fmt(r.cost);
+      document.getElementById('resProfit').textContent = '+' + fmt(r.profit) + ' чистая прибыль';
+      document.getElementById('resStatus').textContent = 'Касса: ' + fmt(r.kassa) + ' | Статус: ' + r.status;
+      document.getElementById('resError').textContent = '';
+    }
+
+    function showError(m) {
+      var c = document.getElementById('resultCard');
+      c.className = 'result-card show error';
+      document.getElementById('resProduct').textContent = '';
+      document.getElementById('resDetails').textContent = '';
+      document.getElementById('resProfit').textContent = '';
+      document.getElementById('resStatus').textContent = '';
+      document.getElementById('resError').textContent = m;
+    }
+
+    // --- History ---
+    function addHistory(r) {
+      var n = new Date();
+      scanHistory.unshift({ time: pad(n.getHours()) + ':' + pad(n.getMinutes()), product: r.product, profit: r.profit, price: r.price, status: r.status });
+      if (scanHistory.length > 15) scanHistory.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      var c = document.getElementById('historyList');
+      c.innerHTML = '';
+      for (var i = 0; i < scanHistory.length; i++) {
+        var it = scanHistory[i];
+        var d = document.createElement('div');
+        d.className = 'hi';
+        d.innerHTML = '<div><span class="time">' + it.time + '</span> ' + it.product + ' — ' + fmt(it.price) + ' <span style="color:#64748b;font-size:11px">[' + it.status + ']</span></div><div class="hip">+' + fmt(it.profit) + '</div>';
+        c.appendChild(d);
+      }
+    }
+
+    // --- Utilities ---
+    function showStatus(t, tp) {
+      var b = document.getElementById('statusBar');
+      b.textContent = t;
+      b.className = 'status-bar ' + tp;
+      if (tp !== 'loading') setTimeout(function() { b.className = 'status-bar'; }, 2500);
+    }
+    function hideStatus() { document.getElementById('statusBar').className = 'status-bar'; }
+    function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    // Load cycle info
+    google.script.run.withSuccessHandler(function(info) {
+      document.getElementById('cycleInfo').textContent = 'Неделя ' + info.currentCycle + ' | Готов к сканированию';
+    }).withFailureHandler(function() {
+      document.getElementById('cycleInfo').textContent = 'Ошибка подключения';
+    }).getCycleInfo();
+  </script>
+</body>
+</html>
